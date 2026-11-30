@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="scroll-smooth">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <!-- Google tag (gtag.js) -->
@@ -12,16 +12,16 @@
       gtag('config', 'G-3F1K8GK5LE');
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ARLO Intelligence | Inteligência de Dados e Estratégia B2B</title>
-    <meta name="description" content="A resposta que sua empresa precisa, nos dados que você já tem. Consultoria e inteligência analítica para donos de empresas e executivos.">
+    <title>ARLO Intelligence | Gestão Financeira, Precificação e Dados para Pequenas Empresas</title>
+    <meta name="description" content="A ARLO Intelligence ajuda restaurantes, mercados, lojas de materiais de construção e pequenos varejos a organizar o caixa, precificar corretamente e proteger a margem.">
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Google Fonts: Cinzel (Autoridade & Marca), Plus Jakarta Sans (Leitura Executiva), JetBrains Mono (Métricas & Arquitetura) -->
+    <!-- Google Fonts: Cinzel e Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <script>
         tailwind.config = {
@@ -30,33 +30,16 @@
                     colors: {
                         arlo: {
                             bg: 'var(--bg-primary)',
-                            surface: 'var(--bg-surface)',
-                            elevated: 'var(--bg-elevated)',
+                            card: 'var(--bg-card)',
                             gold: 'var(--accent-gold)',
                             goldHover: 'var(--accent-gold-hover)',
-                            goldSoft: 'var(--accent-gold-soft)',
-                            textPrimary: 'var(--text-primary)',
-                            textBody: 'var(--text-body)',
-                            textMeta: 'var(--text-meta)',
                             border: 'var(--border-subtle)',
                             borderGold: 'var(--border-gold)'
                         }
                     },
                     fontFamily: {
                         sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                        display: ['"Cinzel"', 'serif'],
-                        logo: ['"Cinzel"', 'serif'],
-                        mono: ['"JetBrains Mono"', 'monospace']
-                    },
-                    borderRadius: {
-                        'arlo-sm': 'var(--radius-sm)',
-                        'arlo-md': 'var(--radius-md)',
-                        'arlo-lg': 'var(--radius-lg)'
-                    },
-                    boxShadow: {
-                        'arlo-card': 'var(--shadow-card)',
-                        'arlo-card-hover': 'var(--shadow-card-hover)',
-                        'arlo-cta': 'var(--shadow-cta)'
+                        display: ['"Cinzel"', 'serif']
                     }
                 }
             }
@@ -64,418 +47,94 @@
     </script>
 
     <style>
-        /* ==========================================================================
-           ARLO INTELLIGENCE — DESIGN SYSTEM & TOKENS VISUAIS
-           ========================================================================== */
         :root {
-            /* Superfícies Dark Mode Executivo */
             --bg-primary: #060608;
-            --bg-surface: #0C0D12;
-            --bg-elevated: #12141C;
-            --bg-glass: rgba(6, 6, 8, 0.78);
-            --bg-glass-scrolled: rgba(6, 6, 8, 0.92);
-
-            /* Hierarquia Tipográfica */
-            --text-primary: #F8FAFC;
-            --text-emphasis: #CBD5E1;
-            --text-body: #94A3B8;
-            --text-meta: #64748B;
-
-            /* Cor de Destaque Primária (Gold) e Semântica */
+            --bg-card: #0E0E13;
             --accent-gold: #F5C518;
             --accent-gold-hover: #FFD233;
-            --accent-gold-soft: rgba(245, 197, 24, 0.10);
-            --accent-gold-glow: rgba(245, 197, 24, 0.065);
-            --status-positive: #34D399;
-            --status-error: #F87171;
-
-            /* Bordas Sutis */
+            --text-primary: #F8FAFC;
+            --text-body: #94A3B8;
             --border-subtle: rgba(255, 255, 255, 0.08);
-            --border-strong: rgba(255, 255, 255, 0.14);
-            --border-gold: rgba(245, 197, 24, 0.36);
-
-            /* Raios e Elevação */
-            --radius-sm: 0.375rem;
-            --radius-md: 0.625rem;
-            --radius-lg: 0.875rem;
-
-            --shadow-card: 0 20px 44px -26px rgba(0, 0, 0, 0.88), inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
-            --shadow-card-hover: 0 28px 56px -22px rgba(0, 0, 0, 0.95), 0 0 34px -10px rgba(245, 197, 24, 0.14), inset 0 1px 0 0 rgba(245, 197, 24, 0.28);
-            --shadow-cta: 0 8px 24px -6px rgba(245, 197, 24, 0.30);
-            --shadow-cta-hover: 0 12px 32px -4px rgba(245, 197, 24, 0.46);
-
-            /* Curvas de Transição */
-            --ease-executive: cubic-bezier(0.16, 1, 0.3, 1);
+            --border-gold: rgba(245, 197, 24, 0.30);
         }
 
-        /* Reset e Tipografia Base */
         html {
-            font-size: 16px;
+            scroll-behavior: smooth;
             background-color: var(--bg-primary);
             color: var(--text-body);
-            overflow-x: hidden;
         }
 
         body {
             background-color: var(--bg-primary);
             color: var(--text-body);
-            line-height: 1.65;
             overflow-x: hidden;
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
         }
 
         ::selection {
-            background: rgba(245, 197, 24, 0.26);
+            background-color: rgba(245, 197, 24, 0.25);
             color: var(--text-primary);
         }
 
-        /* Estados de Foco Acessíveis */
         a:focus-visible,
-        button:focus-visible,
-        input:focus-visible,
-        select:focus-visible,
-        textarea:focus-visible {
+        button:focus-visible {
             outline: 2px solid var(--accent-gold);
             outline-offset: 3px;
         }
 
-        /* Grade Arquitetônica de Fundo com Profundidade */
-        .bg-architectural-grid {
-            position: relative;
-        }
-        .bg-architectural-grid::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background-size: 64px 64px;
-            background-image:
-                linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
-            -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 35%, transparent 100%);
-            mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 35%, transparent 100%);
-            pointer-events: none;
-            z-index: 0;
-        }
-        .bg-architectural-grid > * {
-            position: relative;
-            z-index: 1;
+        .hero-glow {
+            background: radial-gradient(circle at 50% 18%, rgba(245, 197, 24, 0.07) 0%, transparent 60%);
         }
 
-        /* Iluminação Radial Ambiente Ultra-Sutil em #F5C518 */
-        .hero-ambient-glow {
-            background:
-                radial-gradient(circle at 26% 24%, var(--accent-gold-glow) 0%, rgba(18, 20, 28, 0.04) 42%, transparent 68%),
-                radial-gradient(circle at 80% 42%, rgba(245, 197, 24, 0.045) 0%, transparent 56%);
-        }
-
-        /* Header Fixo Translúcido */
-        .glass-header {
-            background-color: var(--bg-glass);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border-bottom: 1px solid var(--border-subtle);
-            transition: background-color 0.3s var(--ease-executive), border-color 0.3s var(--ease-executive), box-shadow 0.3s var(--ease-executive);
-        }
-        .glass-header.is-scrolled {
-            background-color: var(--bg-glass-scrolled);
-            border-bottom-color: rgba(255, 255, 255, 0.10);
-            box-shadow: 0 12px 32px -18px rgba(0, 0, 0, 0.9);
-        }
-
-        /* Links de Navegação com Indicador Ativo e Hover */
-        .nav-link {
-            position: relative;
-            color: var(--text-body);
-            transition: color 0.25s var(--ease-executive), background-color 0.25s var(--ease-executive);
-        }
-        .nav-link:hover,
-        .nav-link.is-active {
-            color: var(--text-primary);
-        }
-        .nav-link::after {
-            content: '';
-            position: absolute;
-            bottom: 4px;
-            left: 50%;
-            width: 0;
-            height: 1.5px;
-            background-color: var(--accent-gold);
-            transition: width 0.28s var(--ease-executive), left 0.28s var(--ease-executive);
-        }
-        .nav-link:hover::after,
-        .nav-link.is-active::after {
-            width: calc(100% - 1.5rem);
-            left: 0.75rem;
-        }
-
-        /* Animações Discretas de Entrada (IntersectionObserver) */
-        .reveal {
-            opacity: 0;
-            transform: translateY(18px);
-            transition: opacity 0.7s var(--ease-executive), transform 0.7s var(--ease-executive);
-            will-change: opacity, transform;
-        }
-        .reveal.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Card Executivo Padronizado (#0C0D12 -> #12141C) com Filete Superior Dourado no Hover */
-        .executive-card {
-            position: relative;
-            overflow: hidden;
-            background: linear-gradient(180deg, var(--bg-elevated) 0%, var(--bg-surface) 100%);
+        .arlo-card {
+            background-color: var(--bg-card);
             border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-lg);
-            box-shadow: var(--shadow-card);
-            transition: transform 0.35s var(--ease-executive), border-color 0.35s var(--ease-executive), box-shadow 0.35s var(--ease-executive);
+            transition: border-color 0.25s ease, transform 0.25s ease;
         }
-        .executive-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 2px;
-            background: linear-gradient(90deg, transparent 0%, var(--accent-gold) 50%, transparent 100%);
-            transform: scaleX(0);
-            transform-origin: center;
-            opacity: 0;
-            transition: transform 0.45s var(--ease-executive), opacity 0.35s var(--ease-executive);
-        }
-        .executive-card:hover {
+
+        .arlo-card:hover {
             border-color: var(--border-gold);
-            transform: translateY(-3px);
-            box-shadow: var(--shadow-card-hover);
-        }
-        .executive-card:hover::before {
-            transform: scaleX(1);
-            opacity: 1;
-        }
-
-        /* Painel Elevado Estático (Containers Interativos) */
-        .executive-panel {
-            background: linear-gradient(180deg, var(--bg-elevated) 0%, var(--bg-surface) 100%);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-lg);
-            box-shadow: var(--shadow-card);
-        }
-
-        /* Moldura Dupla Arquitetônica Inspirada no Logo ARLO (Seguro em 375px) */
-        .arlo-double-frame {
-            position: relative;
-        }
-        .arlo-double-frame::after {
-            content: '';
-            position: absolute;
-            inset: -3px;
-            border: 1px solid rgba(245, 197, 24, 0.22);
-            border-radius: calc(var(--radius-lg) + 3px);
-            pointer-events: none;
-            transition: border-color 0.35s var(--ease-executive);
-        }
-        @media (min-width: 640px) {
-            .arlo-double-frame::after {
-                inset: -6px;
-                border-radius: calc(var(--radius-lg) + 5px);
-            }
-        }
-        .arlo-double-frame:hover::after {
-            border-color: rgba(245, 197, 24, 0.42);
-        }
-
-        /* Nós de Entrada do Diagrama de Arquitetura de Decisão */
-        .arch-node {
-            background-color: rgba(6, 6, 8, 0.85);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-md);
-            transition: border-color 0.28s var(--ease-executive), transform 0.28s var(--ease-executive), background-color 0.28s var(--ease-executive);
-        }
-        .arch-node:hover {
-            border-color: var(--border-gold);
-            background-color: rgba(245, 197, 24, 0.04);
             transform: translateY(-2px);
         }
 
-        /* Botões Principais e Secundários */
-        .btn-primary-gold {
-            background-color: var(--accent-gold);
-            color: var(--bg-primary);
-            box-shadow: var(--shadow-cta);
-            transition: background-color 0.25s var(--ease-executive), transform 0.25s var(--ease-executive), box-shadow 0.25s var(--ease-executive);
-        }
-        .btn-primary-gold:hover {
-            background-color: var(--accent-gold-hover);
-            transform: translateY(-1px);
-            box-shadow: var(--shadow-cta-hover);
-        }
-        .btn-primary-gold:active {
-            transform: translateY(0);
-        }
-        .btn-primary-gold:disabled {
-            opacity: 0.72;
-            cursor: not-allowed;
-            transform: none;
-        }
-
-        .btn-secondary-ghost {
-            background-color: rgba(255, 255, 255, 0.025);
-            color: var(--text-primary);
-            border: 1px solid var(--border-strong);
-            transition: background-color 0.25s var(--ease-executive), border-color 0.25s var(--ease-executive), transform 0.25s var(--ease-executive);
-        }
-        .btn-secondary-ghost:hover {
-            background-color: rgba(255, 255, 255, 0.06);
-            border-color: var(--border-gold);
-            transform: translateY(-1px);
-        }
-
-        /* Abas do Simulador de Cenários (Estado via CSS) */
-        .scenario-tab {
-            padding: 0.7rem 1rem;
-            border-radius: var(--radius-md);
-            font-size: 0.8125rem;
-            font-weight: 500;
-            color: var(--text-body);
-            background-color: transparent;
-            border: 1px solid transparent;
-            text-align: center;
-            transition: all 0.25s var(--ease-executive);
-        }
-        .scenario-tab:hover:not(.is-active) {
-            color: var(--text-primary);
-            background-color: rgba(255, 255, 255, 0.04);
-        }
-        .scenario-tab.is-active {
-            background-color: var(--accent-gold);
-            color: var(--bg-primary);
-            font-weight: 600;
-            box-shadow: var(--shadow-cta);
-        }
-
-        /* Chips de Interesse do Formulário (Estado via CSS) */
-        .topic-chip {
-            padding: 0.55rem 0.95rem;
-            border-radius: var(--radius-sm);
-            font-size: 0.8125rem;
-            font-weight: 500;
-            border: 1px solid var(--border-subtle);
-            background-color: rgba(255, 255, 255, 0.02);
-            color: var(--text-body);
-            transition: all 0.22s var(--ease-executive);
-        }
-        .topic-chip:hover:not(.is-selected) {
-            border-color: rgba(255, 255, 255, 0.24);
-            color: var(--text-primary);
-        }
-        .topic-chip.is-selected {
-            border-color: var(--accent-gold);
-            background-color: var(--accent-gold-soft);
-            color: var(--accent-gold);
-        }
-
-        /* Campos de Formulário Executivos */
-        .executive-input {
-            background-color: var(--bg-primary);
-            border: 1px solid rgba(255, 255, 255, 0.11);
-            color: var(--text-primary);
-            border-radius: var(--radius-md);
-            transition: border-color 0.22s var(--ease-executive), box-shadow 0.22s var(--ease-executive), background-color 0.22s var(--ease-executive);
-        }
-        .executive-input::placeholder {
-            color: var(--text-meta);
-        }
-        .executive-input:hover {
-            border-color: rgba(255, 255, 255, 0.24);
-        }
-        .executive-input:focus {
-            outline: none;
-            border-color: var(--accent-gold);
-            box-shadow: 0 0 0 3px rgba(245, 197, 24, 0.15);
-        }
-
-        /* Animação do Fluxo de Dados no Diagrama SVG */
-        @keyframes pulseFlow {
-            0% { stroke-dashoffset: 96; }
-            100% { stroke-dashoffset: 0; }
-        }
-        .data-flow-line {
-            stroke-dasharray: 5 5;
-            animation: pulseFlow 5.5s linear infinite;
-        }
-
-        /* Transição Suave ao Trocar Cenários */
-        @keyframes panelFade {
-            from { opacity: 0.45; transform: translateY(4px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .scenario-transition {
-            animation: panelFade 0.35s var(--ease-executive);
-        }
-
-        /* Scrollbar Discreta */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: var(--bg-primary);
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #1D202C;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: var(--accent-gold);
-        }
-
-        /* Acessibilidade: Redução de Movimento */
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
-            .reveal { opacity: 1; transform: none; transition: none; }
-            .data-flow-line { animation: none; }
-            .executive-card, .btn-primary-gold, .btn-secondary-ghost { transition: none; }
+            .arlo-card { transition: none; }
         }
     </style>
 </head>
-<body class="antialiased font-sans">
+<body class="font-sans antialiased">
 
     <!-- ==========================================
-          STICKY NAVIGATION BAR
+         HEADER FIXO
     =========================================== -->
-    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 glass-header">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 sm:h-[5.5rem] flex items-center justify-between gap-4">
+    <header class="fixed top-0 left-0 right-0 z-50 bg-[#060608]/85 backdrop-blur-md border-b border-arlo-border">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
 
-            <!-- Brand Logo Geométrico ARLO -->
-            <a href="#topo" class="flex items-center gap-3 sm:gap-4 group rounded-arlo-sm" aria-label="ARLO Intelligence - Voltar ao topo">
-                <img src="logo.png" alt="ARLO Intelligence Logo" class="h-11 sm:h-14 w-auto object-contain mix-blend-screen transition-transform duration-300 group-hover:scale-105">
-                <div class="flex flex-col">
-                    <span class="font-display text-arlo-textPrimary text-base sm:text-lg tracking-[0.28em] font-medium leading-none">ARLO</span>
-                    <span class="font-mono text-[10px] sm:text-[11px] tracking-[0.30em] text-arlo-gold uppercase mt-1.5 font-medium">Intelligence</span>
-                </div>
+            <!-- Esquerda: Logo ARLO Intelligence -->
+            <a href="#topo" class="flex items-center gap-3 group rounded" aria-label="ARLO Intelligence - Início">
+                <img src="logo.png" alt="Logo ARLO Intelligence" class="h-10 sm:h-11 w-auto object-contain mix-blend-screen">
+                <span class="flex flex-col">
+                    <span class="font-display text-base sm:text-lg tracking-[0.26em] text-[#F8FAFC] font-medium leading-none">ARLO</span>
+                    <span class="text-[10px] tracking-[0.30em] text-arlo-gold uppercase font-medium mt-1 leading-none">Intelligence</span>
+                </span>
             </a>
 
-            <!-- Navegação Desktop -->
-            <nav class="hidden lg:flex items-center gap-1" aria-label="Navegação Principal">
-                <a href="#solucoes" data-section="solucoes" class="nav-link px-3.5 py-2 rounded-arlo-sm text-sm font-medium">O Que Fazemos</a>
-                <a href="#exemplos" data-section="exemplos" class="nav-link px-3.5 py-2 rounded-arlo-sm text-sm font-medium">Na Prática</a>
-                <a href="#perguntas" data-section="perguntas" class="nav-link px-3.5 py-2 rounded-arlo-sm text-sm font-medium">Perguntas que Respondemos</a>
-                <a href="#metodologia" data-section="metodologia" class="nav-link px-3.5 py-2 rounded-arlo-sm text-sm font-medium">Como Trabalhamos</a>
-                <a href="#quem-somos" data-section="quem-somos" class="nav-link px-3.5 py-2 rounded-arlo-sm text-sm font-medium">Quem Somos</a>
-            </nav>
-
-            <!-- CTA Principal -->
-            <div class="hidden lg:flex items-center">
-                <a href="#contato" class="btn-primary-gold group inline-flex items-center gap-2.5 px-5 py-2.5 rounded-arlo-md font-semibold text-sm tracking-wide">
-                    <span>Iniciar Conversa</span>
-                    <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
-                    </svg>
+            <!-- Direita: Navegação Desktop -->
+            <div class="hidden md:flex items-center gap-8">
+                <nav class="flex items-center gap-7" aria-label="Navegação Principal">
+                    <a href="#sobre" class="text-sm font-medium text-[#94A3B8] hover:text-[#F8FAFC] transition-colors">Sobre</a>
+                    <a href="#solucoes" class="text-sm font-medium text-[#94A3B8] hover:text-[#F8FAFC] transition-colors">Soluções</a>
+                    <a href="#contato" class="text-sm font-medium text-[#94A3B8] hover:text-[#F8FAFC] transition-colors">Contato</a>
+                </nav>
+                <a href="#contato" class="inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-arlo-gold text-[#060608] text-sm font-semibold hover:bg-arlo-goldHover transition-colors">
+                    Falar Conosco
                 </a>
             </div>
 
-            <!-- Botão Menu Mobile / Tablet -->
-            <button id="mobile-menu-btn" type="button" class="lg:hidden p-2.5 rounded-arlo-md text-arlo-textBody hover:text-arlo-textPrimary hover:bg-white/[0.06] transition-colors" aria-label="Abrir Menu" aria-expanded="false" aria-controls="mobile-menu">
+            <!-- Botão Menu Mobile (Hambúrguer) -->
+            <button id="mobile-menu-btn" type="button" class="md:hidden p-2 rounded-lg text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-white/[0.06] transition-colors" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu">
                 <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"></path>
                 </svg>
@@ -485,19 +144,14 @@
             </button>
         </div>
 
-        <!-- Dropdown Mobile / Tablet -->
-        <div id="mobile-menu" class="hidden lg:hidden bg-arlo-surface/95 backdrop-blur-xl border-b border-arlo-border px-4 pt-3 pb-6 space-y-1">
-            <a href="#solucoes" class="mobile-nav-link block px-4 py-3 rounded-arlo-md text-base font-medium text-arlo-textPrimary hover:bg-white/[0.05] transition-colors">O Que Fazemos</a>
-            <a href="#exemplos" class="mobile-nav-link block px-4 py-3 rounded-arlo-md text-base font-medium text-arlo-textPrimary hover:bg-white/[0.05] transition-colors">Na Prática (Exemplos)</a>
-            <a href="#perguntas" class="mobile-nav-link block px-4 py-3 rounded-arlo-md text-base font-medium text-arlo-textPrimary hover:bg-white/[0.05] transition-colors">Perguntas que Respondemos</a>
-            <a href="#metodologia" class="mobile-nav-link block px-4 py-3 rounded-arlo-md text-base font-medium text-arlo-textPrimary hover:bg-white/[0.05] transition-colors">Como Trabalhamos</a>
-            <a href="#quem-somos" class="mobile-nav-link block px-4 py-3 rounded-arlo-md text-base font-medium text-arlo-textPrimary hover:bg-white/[0.05] transition-colors">Quem Somos</a>
-            <div class="pt-3">
-                <a href="#contato" class="mobile-nav-link btn-primary-gold w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-arlo-md font-semibold text-base">
-                    <span>Iniciar Conversa</span>
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
-                    </svg>
+        <!-- Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-arlo-card border-b border-arlo-border px-4 pt-2 pb-5 space-y-1">
+            <a href="#sobre" class="mobile-nav-link block px-4 py-3 rounded-lg text-base font-medium text-[#F8FAFC] hover:bg-white/[0.05] transition-colors">Sobre</a>
+            <a href="#solucoes" class="mobile-nav-link block px-4 py-3 rounded-lg text-base font-medium text-[#F8FAFC] hover:bg-white/[0.05] transition-colors">Soluções</a>
+            <a href="#contato" class="mobile-nav-link block px-4 py-3 rounded-lg text-base font-medium text-[#F8FAFC] hover:bg-white/[0.05] transition-colors">Contato</a>
+            <div class="pt-2">
+                <a href="#contato" class="mobile-nav-link w-full inline-flex items-center justify-center px-5 py-3 rounded-lg bg-arlo-gold text-[#060608] text-base font-semibold hover:bg-arlo-goldHover transition-colors">
+                    Falar Conosco
                 </a>
             </div>
         </div>
@@ -505,1022 +159,292 @@
 
     <main>
         <!-- ==========================================
-             HERO SECTION
+             SEÇÃO 1: APRESENTAÇÃO (HERO CENTRALIZADO)
         =========================================== -->
-        <section id="topo" class="relative min-h-screen pt-28 pb-20 lg:pt-32 lg:pb-24 flex items-center bg-architectural-grid hero-ambient-glow overflow-hidden">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        <section id="topo" class="hero-glow pt-36 pb-24 sm:pt-44 sm:pb-32">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <p class="inline-block text-xs font-semibold tracking-[0.22em] text-arlo-gold uppercase px-4 py-1.5 rounded-full bg-arlo-gold/10 border border-arlo-borderGold">
+                    Gestão Financeira, Precificação &amp; Dados
+                </p>
 
-                    <!-- Coluna Esquerda: Proposta de Valor Executiva -->
-                    <div class="lg:col-span-7 space-y-7 reveal visible">
-                        <!-- Badge Técnico -->
-                        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-arlo-goldSoft border border-arlo-borderGold">
-                            <span class="w-2 h-2 rounded-full bg-arlo-gold animate-pulse"></span>
-                            <span class="font-mono text-xs uppercase tracking-[0.18em] text-arlo-gold font-medium">Inteligência Analítica & Estratégia B2B</span>
+                <h1 class="mt-8 font-display text-3xl sm:text-5xl lg:text-[3.25rem] font-medium text-[#F8FAFC] leading-[1.18] tracking-tight">
+                    Clareza nos números e proteção de margem para pequenas empresas.
+                </h1>
+
+                <p class="mt-6 text-base sm:text-lg lg:text-xl text-[#94A3B8] leading-relaxed max-w-2xl mx-auto">
+                    A ARLO Intelligence ajuda restaurantes, mercados, lojas de materiais e pequenos varejos a organizar o caixa, precificar corretamente e tomar decisões com segurança.
+                </p>
+
+                <div class="mt-10 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-4">
+                    <a href="#solucoes" class="inline-flex items-center justify-center px-7 py-3.5 rounded-lg bg-arlo-gold text-[#060608] text-base font-semibold hover:bg-arlo-goldHover transition-colors">
+                        Conhecer as Soluções
+                    </a>
+                    <a href="#contato" class="inline-flex items-center justify-center px-7 py-3.5 rounded-lg border border-white/15 text-[#F8FAFC] text-base font-medium hover:border-arlo-gold/60 hover:bg-white/[0.03] transition-colors">
+                        Entrar em Contato
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             SEÇÃO 2: POR QUE A ARLO (#sobre)
+        =========================================== -->
+        <section id="sobre" class="py-20 sm:py-28 border-t border-arlo-border">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-2xl mx-auto text-center">
+                    <h2 class="font-display text-2xl sm:text-4xl font-medium text-[#F8FAFC] leading-snug">
+                        Por que organizar seus números com a ARLO?
+                    </h2>
+                </div>
+
+                <div class="mt-14 grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+                    <!-- Card 1 -->
+                    <article class="arlo-card rounded-xl p-7 sm:p-8">
+                        <div class="w-11 h-11 rounded-lg bg-arlo-gold/10 border border-arlo-borderGold flex items-center justify-center text-arlo-gold">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
                         </div>
-
-                        <!-- Headline Principal com Autoridade em Cinzel -->
-                        <h1 class="text-3xl sm:text-5xl lg:text-[3.5rem] font-light tracking-[-0.025em] text-arlo-textPrimary leading-[1.12]">
-                            A resposta que sua empresa precisa,
-                            <span class="block mt-1.5 font-display font-medium tracking-[0.01em] text-arlo-gold">nos dados que você já tem.</span>
-                        </h1>
-
-                        <!-- Subheadline Executiva -->
-                        <p class="text-base sm:text-lg text-arlo-textBody font-normal leading-[1.7] max-w-2xl">
-                            Toda operação acumula anos de registros financeiros, comerciais e operacionais subutilizados em planilhas e sistemas. A <strong class="text-arlo-textPrimary font-semibold">ARLO Intelligence</strong> transforma esse histórico bruto em clareza executiva para proteger margens, corrigir rotas e direcionar o crescimento.
+                        <h3 class="mt-6 text-lg font-semibold text-[#F8FAFC]">
+                            Lucro real, não só faturamento
+                        </h3>
+                        <p class="mt-3 text-sm sm:text-base text-[#94A3B8] leading-relaxed">
+                            Enxergue exatamente quanto sobra no caixa depois de impostos, taxas de maquininha, delivery e descontos.
                         </p>
+                    </article>
 
-                        <!-- Botões de Ação -->
-                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-1">
-                            <a href="#contato" class="btn-primary-gold group inline-flex items-center justify-center gap-3 px-7 py-4 rounded-arlo-md font-semibold text-base tracking-wide">
-                                <span>Conversar Sobre Minha Empresa</span>
-                                <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
-                                </svg>
-                            </a>
-                            <a href="#exemplos" class="btn-secondary-ghost inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-arlo-md font-medium text-base">
-                                <span>Ver Exemplos na Prática</span>
-                                <svg class="w-4 h-4 text-arlo-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                                </svg>
-                            </a>
+                    <!-- Card 2 -->
+                    <article class="arlo-card rounded-xl p-7 sm:p-8">
+                        <div class="w-11 h-11 rounded-lg bg-arlo-gold/10 border border-arlo-borderGold flex items-center justify-center text-arlo-gold">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"></path>
+                            </svg>
                         </div>
+                        <h3 class="mt-6 text-lg font-semibold text-[#F8FAFC]">
+                            Sem trocar o que você já usa
+                        </h3>
+                        <p class="mt-3 text-sm sm:text-base text-[#94A3B8] leading-relaxed">
+                            Trabalhamos direto com os dados do seu sistema de caixa atual ou das suas planilhas, sem complicar sua rotina.
+                        </p>
+                    </article>
 
-                        <!-- Pilares de Tranquilidade -->
-                        <div class="pt-7 border-t border-arlo-border grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-2xl">
-                            <div class="border-l-2 border-arlo-borderGold pl-4">
-                                <p class="font-mono text-xs text-arlo-gold uppercase tracking-[0.14em] font-medium">Sem Troca de ERP</p>
-                                <p class="text-sm text-arlo-textBody mt-1.5 leading-relaxed">Trabalhamos sobre a estrutura que você já utiliza.</p>
-                            </div>
-                            <div class="border-l-2 border-arlo-borderGold pl-4">
-                                <p class="font-mono text-xs text-arlo-gold uppercase tracking-[0.14em] font-medium">Foco no Dono</p>
-                                <p class="text-sm text-arlo-textBody mt-1.5 leading-relaxed">Visão direta de lucro, caixa e eficiência comercial.</p>
-                            </div>
-                            <div class="border-l-2 border-arlo-borderGold pl-4">
-                                <p class="font-mono text-xs text-arlo-gold uppercase tracking-[0.14em] font-medium">Zero Poluição</p>
-                                <p class="text-sm text-arlo-textBody mt-1.5 leading-relaxed">Respostas acionáveis em vez de relatórios confusos.</p>
-                            </div>
+                    <!-- Card 3 -->
+                    <article class="arlo-card rounded-xl p-7 sm:p-8">
+                        <div class="w-11 h-11 rounded-lg bg-arlo-gold/10 border border-arlo-borderGold flex items-center justify-center text-arlo-gold">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
                         </div>
-                    </div>
+                        <h3 class="mt-6 text-lg font-semibold text-[#F8FAFC]">
+                            Simples de entender e aplicar
+                        </h3>
+                        <p class="mt-3 text-sm sm:text-base text-[#94A3B8] leading-relaxed">
+                            Entregamos diagnósticos, precificação e painéis diretos ao ponto — sem jargões técnicos e com foco em retorno prático.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
 
-                    <!-- Coluna Direita: Interface de Arquitetura de Decisão ARLO -->
-                    <div class="lg:col-span-5 reveal visible px-1 sm:px-2 lg:px-0">
-                        <div class="executive-panel p-6 sm:p-7 relative arlo-double-frame">
-                            <!-- Barra Superior Estilo Console Executivo -->
-                            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-arlo-border">
-                                <div class="flex items-center gap-2.5">
-                                    <span class="relative flex h-2.5 w-2.5">
-                                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-arlo-gold opacity-50"></span>
-                                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-arlo-gold"></span>
-                                    </span>
-                                    <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-arlo-textPrimary font-medium">Arquitetura de Decisão ARLO</span>
-                                </div>
-                                <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-arlo-gold bg-arlo-goldSoft px-2.5 py-1 rounded-arlo-sm border border-arlo-borderGold font-medium">Visão Executiva</span>
-                            </div>
+        <!-- ==========================================
+             SEÇÃO 3: SOLUÇÕES (#solucoes)
+        =========================================== -->
+        <section id="solucoes" class="py-20 sm:py-28 border-t border-arlo-border">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-2xl mx-auto text-center">
+                    <h2 class="font-display text-2xl sm:text-4xl font-medium text-[#F8FAFC] leading-snug">
+                        Soluções de escopo fechado
+                    </h2>
+                    <p class="mt-4 text-base sm:text-lg text-[#94A3B8] leading-relaxed">
+                        Comece resolvendo a dor mais urgente do seu negócio e evolua no seu ritmo.
+                    </p>
+                </div>
 
-                            <!-- Etapa 1: Camada de Dados Dispersos -->
-                            <div class="space-y-2.5">
-                                <div class="flex items-center justify-between">
-                                    <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-arlo-textMeta font-medium">01 // Dados Já Existentes</span>
-                                    <span class="font-mono text-[10px] uppercase tracking-wider text-arlo-textMeta bg-white/[0.03] border border-arlo-border px-2 py-0.5 rounded">Fontes Dispersas</span>
+                <!-- Grid 2x2 -->
+                <div class="mt-14 grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+                    <!-- Solução 1 -->
+                    <article class="arlo-card rounded-xl p-7 sm:p-9 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-3">
+                                <div class="w-10 h-10 rounded-lg bg-arlo-gold/10 border border-arlo-borderGold flex items-center justify-center text-arlo-gold">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"></path>
+                                    </svg>
                                 </div>
-                                <div class="grid grid-cols-3 gap-2.5">
-                                    <div class="arch-node p-3 text-center">
-                                        <span class="inline-block w-1.5 h-1.5 rounded-full bg-arlo-textMeta mb-1.5"></span>
-                                        <span class="block font-mono text-[10px] uppercase tracking-wider text-arlo-textMeta">ERP & Fiscal</span>
-                                        <span class="block text-xs sm:text-sm text-arlo-textPrimary font-medium mt-1">Faturamento</span>
-                                    </div>
-                                    <div class="arch-node p-3 text-center">
-                                        <span class="inline-block w-1.5 h-1.5 rounded-full bg-arlo-textMeta mb-1.5"></span>
-                                        <span class="block font-mono text-[10px] uppercase tracking-wider text-arlo-textMeta">Planilhas</span>
-                                        <span class="block text-xs sm:text-sm text-arlo-textPrimary font-medium mt-1">Custos & Frete</span>
-                                    </div>
-                                    <div class="arch-node p-3 text-center">
-                                        <span class="inline-block w-1.5 h-1.5 rounded-full bg-arlo-textMeta mb-1.5"></span>
-                                        <span class="block font-mono text-[10px] uppercase tracking-wider text-arlo-textMeta">Comercial</span>
-                                        <span class="block text-xs sm:text-sm text-arlo-textPrimary font-medium mt-1">Descontos</span>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Conector Vetorial Animado -> Núcleo ARLO -->
-                            <div class="my-4 flex flex-col items-center">
-                                <svg class="w-full h-14" viewBox="0 0 320 52" fill="none" aria-hidden="true">
-                                    <path d="M54 2 C54 24, 160 18, 160 48" stroke="rgba(245,197,24,0.36)" stroke-width="1.5" class="data-flow-line"/>
-                                    <path d="M160 2 L160 48" stroke="rgba(245,197,24,0.72)" stroke-width="1.5" class="data-flow-line"/>
-                                    <path d="M266 2 C266 24, 160 18, 160 48" stroke="rgba(245,197,24,0.36)" stroke-width="1.5" class="data-flow-line"/>
-                                    <circle cx="160" cy="25" r="15" fill="#0C0D12" stroke="rgba(245,197,24,0.28)" stroke-width="1"/>
-                                    <circle cx="160" cy="25" r="10" fill="#060608" stroke="#F5C518" stroke-width="1.5"/>
-                                    <circle cx="160" cy="25" r="3.5" fill="#F5C518"/>
-                                </svg>
-                                <span class="font-mono text-[10px] uppercase tracking-[0.22em] text-arlo-gold bg-arlo-goldSoft border border-arlo-borderGold px-3 py-1 rounded-full font-medium">
-                                    Refinamento & Cruzamento ARLO
+                                <span class="text-xs font-medium tracking-wider uppercase text-arlo-gold bg-arlo-gold/10 border border-arlo-borderGold px-3 py-1 rounded-full">
+                                    Projeto Pontual
                                 </span>
                             </div>
-
-                            <!-- Etapa 2: Resposta Executiva -->
-                            <div class="bg-arlo-bg border border-arlo-borderGold rounded-arlo-md p-5 space-y-4 transition-colors duration-300 hover:border-arlo-gold">
-                                <div class="flex flex-wrap items-start justify-between gap-3">
-                                    <div>
-                                        <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-arlo-gold block font-medium">02 // Diagnóstico Revelado</span>
-                                        <p class="text-base font-semibold text-arlo-textPrimary mt-1">Rentabilidade Real por Linha & Cliente</p>
-                                    </div>
-                                    <span class="font-mono text-xs text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 px-2.5 py-1 rounded-arlo-sm font-semibold">
-                                        +4,8 p.p. Margem
-                                    </span>
-                                </div>
-
-                                <!-- Barras de Comparação -->
-                                <div class="space-y-3 pt-1">
-                                    <div>
-                                        <div class="flex justify-between text-xs mb-1.5">
-                                            <span class="text-arlo-textBody">Margem de Contribuição Antes</span>
-                                            <span class="font-mono text-arlo-textPrimary font-medium">14,2%</span>
-                                        </div>
-                                        <div class="w-full h-2 bg-white/[0.06] rounded-full overflow-hidden">
-                                            <div class="h-full bg-slate-600 rounded-full" style="width: 45%"></div>
-                                        </div>
-                                    </div>
-                                    <div>
-                                        <div class="flex justify-between text-xs mb-1.5">
-                                            <span class="text-arlo-textPrimary font-medium">Margem de Contribuição Pós-ARLO</span>
-                                            <span class="font-mono text-arlo-gold font-semibold">19,0%</span>
-                                        </div>
-                                        <div class="w-full h-2 bg-white/[0.06] rounded-full overflow-hidden">
-                                            <div class="h-full bg-arlo-gold rounded-full" style="width: 68%"></div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <p class="text-xs sm:text-sm text-arlo-textBody leading-relaxed pt-3 border-t border-arlo-border">
-                                    Identificação de <strong class="text-arlo-textPrimary font-medium">21,4% do volume comercial</strong> que operava com margem de contribuição negativa oculta.
-                                </p>
-                            </div>
+                            <h3 class="mt-6 text-xl font-semibold text-[#F8FAFC]">
+                                Diagnóstico Financeiro
+                            </h3>
+                            <p class="mt-3 text-sm sm:text-base text-[#94A3B8] leading-relaxed">
+                                Análise rápida do seu histórico para identificar vazamentos de caixa, custos invisíveis e definir um plano de ação imediato.
+                            </p>
                         </div>
-                    </div>
+                    </article>
 
-                </div>
-            </div>
-        </section>
-
-        <!-- ==========================================
-             SEÇÃO 1: OS 3 PILARES DE SERVIÇO (#solucoes)
-        =========================================== -->
-        <section id="solucoes" class="py-20 lg:py-28 border-t border-arlo-border bg-arlo-surface/40 relative">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-                <!-- Cabeçalho da Seção -->
-                <div class="max-w-3xl space-y-4 reveal">
-                    <div class="inline-flex items-center gap-3">
-                        <span class="w-8 h-[1px] bg-arlo-gold"></span>
-                        <span class="font-mono text-xs uppercase tracking-[0.22em] text-arlo-gold font-medium">O Que Fazemos</span>
-                    </div>
-                    <h2 class="text-2xl sm:text-4xl font-light text-arlo-textPrimary tracking-[-0.02em] leading-[1.2]">
-                        Três frentes de inteligência desenhadas para <span class="font-display font-medium text-arlo-gold">quem toma decisões.</span>
-                    </h2>
-                    <p class="text-arlo-textBody text-base sm:text-lg leading-relaxed pt-1">
-                        Não entregamos apenas gráficos bonitos. Estruturamos análises profundas que respondem onde sua empresa ganha dinheiro, onde perde eficiência e para onde deve crescer.
-                    </p>
-                </div>
-
-                <!-- Grid dos 3 Pilares Alinhados -->
-                <div class="mt-14 grid grid-cols-1 lg:grid-cols-3 gap-7">
-
-                    <!-- Pilar 1 -->
-                    <article class="executive-card p-7 sm:p-8 h-full flex flex-col justify-between reveal">
-                        <div class="space-y-5">
+                    <!-- Solução 2 -->
+                    <article class="arlo-card rounded-xl p-7 sm:p-9 flex flex-col justify-between">
+                        <div>
                             <div class="flex items-center justify-between gap-3">
-                                <div class="w-11 h-11 rounded-arlo-md bg-arlo-goldSoft border border-arlo-borderGold flex items-center justify-center text-arlo-gold">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                                <div class="w-10 h-10 rounded-lg bg-arlo-gold/10 border border-arlo-borderGold flex items-center justify-center text-arlo-gold">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9.568 3H5.25A2.25 2.25 0 003 5.25v4.318c0 .597.237 1.17.659 1.591l9.581 9.581c.699.699 1.78.872 2.607.33a18.095 18.095 0 005.223-5.223c.542-.827.369-1.908-.33-2.607L11.16 3.66A2.25 2.25 0 009.568 3z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 6h.008v.008H6V6z"></path>
                                     </svg>
                                 </div>
-                                <span class="font-mono text-xs text-arlo-gold uppercase tracking-[0.16em] font-medium">01 / Rentabilidade</span>
+                                <span class="text-xs font-medium tracking-wider uppercase text-arlo-gold bg-arlo-gold/10 border border-arlo-borderGold px-3 py-1 rounded-full">
+                                    Projeto Pontual
+                                </span>
                             </div>
-
-                            <h3 class="text-xl font-semibold text-arlo-textPrimary leading-snug">Inteligência Financeira & Margem</h3>
-
-                            <p class="text-sm sm:text-base text-arlo-textBody leading-relaxed">
-                                Muitas empresas faturam bem, mas não sabem exatamente onde o lucro líquido escoa. Cruzamos custos diretos, impostos, comissões, prazos e logística para revelar a margem real de cada operação.
+                            <h3 class="mt-6 text-xl font-semibold text-[#F8FAFC]">
+                                Precificação e Margem
+                            </h3>
+                            <p class="mt-3 text-sm sm:text-base text-[#94A3B8] leading-relaxed">
+                                Revisão da margem real dos seus produtos carro-chefe (Curva A), cálculo do impacto de taxas e uma regra clara de preços e descontos.
                             </p>
-
-                            <ul class="space-y-2.5 pt-4 border-t border-arlo-border text-sm text-[#CBD5E1]">
-                                <li class="flex items-start gap-2.5">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-arlo-gold mt-2 shrink-0"></span>
-                                    <span>Lucratividade real por produto (SKU), serviço ou cliente</span>
-                                </li>
-                                <li class="flex items-start gap-2.5">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-arlo-gold mt-2 shrink-0"></span>
-                                    <span>Simulação de precificação e elasticidade de descontos</span>
-                                </li>
-                                <li class="flex items-start gap-2.5">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-arlo-gold mt-2 shrink-0"></span>
-                                    <span>Diagnóstico de ciclo de caixa e capital de giro retido</span>
-                                </li>
-                            </ul>
-                        </div>
-
-                        <div class="pt-6 mt-8 border-t border-arlo-border flex items-center justify-between gap-2">
-                            <span class="font-mono text-xs text-arlo-textMeta">Impacto: Ebitda & Caixa</span>
-                            <a href="#exemplos" onclick="selectScenario(0)" class="inline-flex items-center gap-1.5 text-sm font-semibold text-arlo-gold hover:text-arlo-goldHover transition-colors">
-                                <span>Ver exemplo</span>
-                                <span aria-hidden="true">→</span>
-                            </a>
                         </div>
                     </article>
 
-                    <!-- Pilar 2 -->
-                    <article class="executive-card p-7 sm:p-8 h-full flex flex-col justify-between reveal">
-                        <div class="space-y-5">
+                    <!-- Solução 3 -->
+                    <article class="arlo-card rounded-xl p-7 sm:p-9 flex flex-col justify-between">
+                        <div>
                             <div class="flex items-center justify-between gap-3">
-                                <div class="w-11 h-11 rounded-arlo-md bg-arlo-goldSoft border border-arlo-borderGold flex items-center justify-center text-arlo-gold">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                                <div class="w-10 h-10 rounded-lg bg-arlo-gold/10 border border-arlo-borderGold flex items-center justify-center text-arlo-gold">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"></path>
                                     </svg>
                                 </div>
-                                <span class="font-mono text-xs text-arlo-gold uppercase tracking-[0.16em] font-medium">02 / Crescimento</span>
+                                <span class="text-xs font-medium tracking-wider uppercase text-arlo-gold bg-arlo-gold/10 border border-arlo-borderGold px-3 py-1 rounded-full">
+                                    Implantação
+                                </span>
                             </div>
-
-                            <h3 class="text-xl font-semibold text-arlo-textPrimary leading-snug">Inteligência Comercial & Mercado</h3>
-
-                            <p class="text-sm sm:text-base text-arlo-textBody leading-relaxed">
-                                Para onde expandir a equipe de vendas? Quais clientes estão prestes a parar de comprar? Usamos a estatística da sua carteira combinada a dados de mercado para direcionar o esforço comercial.
+                            <h3 class="mt-6 text-xl font-semibold text-[#F8FAFC]">
+                                Painel de Gestão
+                            </h3>
+                            <p class="mt-3 text-sm sm:text-base text-[#94A3B8] leading-relaxed">
+                                Construção de um painel gerencial simples conectado aos seus dados, reunindo DRE, Fluxo de Caixa e ranking de produtos mais lucrativos.
                             </p>
-
-                            <ul class="space-y-2.5 pt-4 border-t border-arlo-border text-sm text-[#CBD5E1]">
-                                <li class="flex items-start gap-2.5">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-arlo-gold mt-2 shrink-0"></span>
-                                    <span>Diagnóstico de retenção, recorrência e risco de perda (Churn)</span>
-                                </li>
-                                <li class="flex items-start gap-2.5">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-arlo-gold mt-2 shrink-0"></span>
-                                    <span>Identificação de oportunidades de venda cruzada (Cross-sell)</span>
-                                </li>
-                                <li class="flex items-start gap-2.5">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-arlo-gold mt-2 shrink-0"></span>
-                                    <span>Mapeamento de potencial regional e eficiência de vendedores</span>
-                                </li>
-                            </ul>
-                        </div>
-
-                        <div class="pt-6 mt-8 border-t border-arlo-border flex items-center justify-between gap-2">
-                            <span class="font-mono text-xs text-arlo-textMeta">Impacto: Receita & Expansão</span>
-                            <a href="#exemplos" onclick="selectScenario(1)" class="inline-flex items-center gap-1.5 text-sm font-semibold text-arlo-gold hover:text-arlo-goldHover transition-colors">
-                                <span>Ver exemplo</span>
-                                <span aria-hidden="true">→</span>
-                            </a>
                         </div>
                     </article>
 
-                    <!-- Pilar 3 -->
-                    <article class="executive-card p-7 sm:p-8 h-full flex flex-col justify-between reveal">
-                        <div class="space-y-5">
+                    <!-- Solução 4 -->
+                    <article class="arlo-card rounded-xl p-7 sm:p-9 flex flex-col justify-between">
+                        <div>
                             <div class="flex items-center justify-between gap-3">
-                                <div class="w-11 h-11 rounded-arlo-md bg-arlo-goldSoft border border-arlo-borderGold flex items-center justify-center text-arlo-gold">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"></path>
+                                <div class="w-10 h-10 rounded-lg bg-arlo-gold/10 border border-arlo-borderGold flex items-center justify-center text-arlo-gold">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"></path>
                                     </svg>
                                 </div>
-                                <span class="font-mono text-xs text-arlo-gold uppercase tracking-[0.16em] font-medium">03 / Gestão & Clareza</span>
+                                <span class="text-xs font-medium tracking-wider uppercase text-arlo-gold bg-arlo-gold/10 border border-arlo-borderGold px-3 py-1 rounded-full">
+                                    Recorrência Mensal
+                                </span>
                             </div>
-
-                            <h3 class="text-xl font-semibold text-arlo-textPrimary leading-snug">Performance Operacional & Executiva</h3>
-
-                            <p class="text-sm sm:text-base text-arlo-textBody leading-relaxed">
-                                Eliminamos o trabalho manual de consolidar dezenas de planilhas toda semana. Criamos uma fonte única de verdade com painéis executivos limpos, desenhados para leitura rápida da diretoria.
+                            <h3 class="mt-6 text-xl font-semibold text-[#F8FAFC]">
+                                Acompanhamento Mensal
+                            </h3>
+                            <p class="mt-3 text-sm sm:text-base text-[#94A3B8] leading-relaxed">
+                                Fechamento e análise mensal dos seus números para monitorar custos de fornecedores, proteger sua margem e orientar as decisões do mês seguinte.
                             </p>
-
-                            <ul class="space-y-2.5 pt-4 border-t border-arlo-border text-sm text-[#CBD5E1]">
-                                <li class="flex items-start gap-2.5">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-arlo-gold mt-2 shrink-0"></span>
-                                    <span>Painéis executivos sem poluição visual (KPIs críticos)</span>
-                                </li>
-                                <li class="flex items-start gap-2.5">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-arlo-gold mt-2 shrink-0"></span>
-                                    <span>Integração automática entre ERP, CRM e planilhas</span>
-                                </li>
-                                <li class="flex items-start gap-2.5">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-arlo-gold mt-2 shrink-0"></span>
-                                    <span>Acompanhamento de metas, orçamento e produtividade</span>
-                                </li>
-                            </ul>
-                        </div>
-
-                        <div class="pt-6 mt-8 border-t border-arlo-border flex items-center justify-between gap-2">
-                            <span class="font-mono text-xs text-arlo-textMeta">Impacto: Tempo & Controle</span>
-                            <a href="#exemplos" onclick="selectScenario(2)" class="inline-flex items-center gap-1.5 text-sm font-semibold text-arlo-gold hover:text-arlo-goldHover transition-colors">
-                                <span>Ver exemplo</span>
-                                <span aria-hidden="true">→</span>
-                            </a>
                         </div>
                     </article>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- ==========================================
-             SEÇÃO 2: NA PRÁTICA — SIMULADOR DE CENÁRIOS (#exemplos)
-        =========================================== -->
-        <section id="exemplos" class="py-20 lg:py-28 border-t border-arlo-border relative">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-                <!-- Cabeçalho + Seletor de Cenários -->
-                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 reveal">
-                    <div class="max-w-2xl space-y-4">
-                        <div class="inline-flex items-center gap-3">
-                            <span class="w-8 h-[1px] bg-arlo-gold"></span>
-                            <span class="font-mono text-xs uppercase tracking-[0.22em] text-arlo-gold font-medium">Na Prática</span>
-                        </div>
-                        <h2 class="text-2xl sm:text-4xl font-light text-arlo-textPrimary tracking-[-0.02em] leading-[1.2]">
-                            Como dados comuns se transformam em <span class="font-display font-medium text-arlo-gold">decisões de alto impacto.</span>
-                        </h2>
-                        <p class="text-arlo-textBody text-base sm:text-lg leading-relaxed pt-1">
-                            Selecione um cenário abaixo para visualizar como a ARLO analisa os dados que uma empresa já possui e encontra respostas financeiras e operacionais ocultas.
-                        </p>
-                    </div>
-
-                    <!-- Abas Interativas -->
-                    <div class="grid grid-cols-1 sm:grid-cols-3 lg:flex gap-1.5 bg-arlo-surface p-1.5 rounded-arlo-lg border border-arlo-border w-full lg:w-auto" role="tablist" aria-label="Cenários Práticos ARLO">
-                        <button type="button" onclick="selectScenario(0)" id="tab-btn-0" role="tab" aria-selected="true" class="scenario-tab is-active">
-                            1. Vazamento de Margem
-                        </button>
-                        <button type="button" onclick="selectScenario(1)" id="tab-btn-1" role="tab" aria-selected="false" class="scenario-tab">
-                            2. Eficiência Comercial
-                        </button>
-                        <button type="button" onclick="selectScenario(2)" id="tab-btn-2" role="tab" aria-selected="false" class="scenario-tab">
-                            3. Previsibilidade de Caixa
-                        </button>
-                    </div>
                 </div>
 
-                <!-- Painel do Cenário Selecionado -->
-                <div id="scenario-showcase" aria-live="polite" class="mt-10 executive-panel p-6 sm:p-9 reveal">
-
-                    <!-- Barra Meta do Cenário -->
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-7 border-b border-arlo-border">
-                        <div class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
-                            <span id="scenario-badge" class="font-mono text-xs uppercase tracking-[0.14em] px-3 py-1.5 rounded-arlo-sm bg-arlo-goldSoft text-arlo-gold border border-arlo-borderGold font-medium self-start">
-                                Cenário 01 • Indústria & Distribuição B2B
-                            </span>
-                            <h3 id="scenario-title" class="text-lg sm:text-xl font-semibold text-arlo-textPrimary leading-snug">
-                                Faturamento em alta, mas geração de caixa estagnada
-                            </h3>
-                        </div>
-                        <span class="font-mono text-[11px] text-arlo-textMeta uppercase tracking-wider shrink-0">Simulação Demonstrativa ARLO</span>
-                    </div>
-
-                    <!-- Fluxo de Transformação em 3 Colunas -->
-                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-
-                        <!-- Etapa A: Dado Existente -->
-                        <div class="bg-arlo-bg/75 border border-arlo-border rounded-arlo-md p-6 space-y-4 flex flex-col justify-between">
-                            <div class="space-y-3.5">
-                                <div class="flex items-center justify-between">
-                                    <span class="font-mono text-xs uppercase tracking-[0.14em] text-arlo-textMeta font-medium">A. O Dado que Já Existia</span>
-                                    <span class="w-7 h-7 rounded-full bg-white/[0.04] border border-arlo-border flex items-center justify-center font-mono text-xs text-arlo-textBody font-semibold">1</span>
-                                </div>
-                                <h4 id="scenario-raw-title" class="text-base sm:text-lg font-semibold text-arlo-textPrimary leading-snug">
-                                    Notas fiscais no ERP + Planilhas de Frete e Comissões
-                                </h4>
-                                <p id="scenario-raw-desc" class="text-sm sm:text-base text-arlo-textBody leading-relaxed">
-                                    A diretoria guiava as metas pela margem bruta de tabela (32,0%). Porém, descontos comerciais negociados caso a caso, frete fracionado por região e o custo financeiro do prazo de recebimento estavam dispersos em planilhas separadas.
-                                </p>
-                            </div>
-                            <div id="scenario-raw-tags" class="pt-4 border-t border-arlo-border flex flex-wrap gap-2">
-                                <span class="font-mono text-xs px-2.5 py-1 rounded-arlo-sm bg-white/[0.04] text-[#CBD5E1] border border-arlo-border">Histórico de Vendas</span>
-                                <span class="font-mono text-xs px-2.5 py-1 rounded-arlo-sm bg-white/[0.04] text-[#CBD5E1] border border-arlo-border">Tabela de Custos</span>
-                                <span class="font-mono text-xs px-2.5 py-1 rounded-arlo-sm bg-white/[0.04] text-[#CBD5E1] border border-arlo-border">Relatório de Fretes</span>
-                            </div>
-                        </div>
-
-                        <!-- Etapa B: Cruzamento ARLO -->
-                        <div class="bg-arlo-gold/[0.045] border border-arlo-borderGold rounded-arlo-md p-6 space-y-4 flex flex-col justify-between">
-                            <div class="space-y-3.5">
-                                <div class="flex items-center justify-between">
-                                    <span class="font-mono text-xs uppercase tracking-[0.14em] text-arlo-gold font-medium">B. O Cruzamento ARLO</span>
-                                    <span class="w-7 h-7 rounded-full bg-arlo-goldSoft border border-arlo-borderGold flex items-center justify-center font-mono text-xs text-arlo-gold font-semibold">2</span>
-                                </div>
-                                <h4 id="scenario-diag-title" class="text-base sm:text-lg font-semibold text-arlo-textPrimary leading-snug">
-                                    Mapeamento de Margem de Contribuição Real por Pedido
-                                </h4>
-                                <p id="scenario-diag-desc" class="text-sm sm:text-base text-arlo-textBody leading-relaxed">
-                                    Ao unificar as bases, a ARLO revelou que 21,4% do volume faturado em grandes contas deixava margem de contribuição negativa após deduzir o custo financeiro do prazo médio de 75 dias e o frete real.
-                                </p>
-                            </div>
-                            <div class="pt-4">
-                                <div class="p-3.5 rounded-arlo-md bg-arlo-bg/90 border border-arlo-borderGold flex flex-wrap items-center justify-between gap-2">
-                                    <span id="scenario-metric-label" class="text-xs sm:text-sm text-arlo-textBody">Faturamento com margem corroída:</span>
-                                    <span id="scenario-metric-val" class="font-mono text-sm font-semibold text-arlo-gold">21,4% do volume</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Etapa C: Ação Executiva -->
-                        <div class="bg-arlo-bg/75 border border-arlo-border rounded-arlo-md p-6 space-y-4 flex flex-col justify-between">
-                            <div class="space-y-3.5">
-                                <div class="flex items-center justify-between">
-                                    <span class="font-mono text-xs uppercase tracking-[0.14em] text-emerald-400 font-medium">C. A Resposta & Ação</span>
-                                    <span class="w-7 h-7 rounded-full bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center font-mono text-xs text-emerald-400 font-semibold">3</span>
-                                </div>
-                                <h4 id="scenario-action-title" class="text-base sm:text-lg font-semibold text-arlo-textPrimary leading-snug">
-                                    Nova Política de Pedido Mínimo e Alçada de Desconto
-                                </h4>
-                                <p id="scenario-action-desc" class="text-sm sm:text-base text-arlo-textBody leading-relaxed">
-                                    Com a radiografia por SKU e cliente em mãos, a direção ajustou a política de comissionamento (de faturamento bruto para margem de contribuição) e renegociou 14 contratos críticos de logística e prazo sem perder volume estratégico.
-                                </p>
-                            </div>
-
-                            <!-- Resultado Prático -->
-                            <div class="pt-4 border-t border-arlo-border flex flex-wrap items-center justify-between gap-3">
-                                <div>
-                                    <span class="block text-[11px] font-mono uppercase tracking-wider text-arlo-textMeta">Resultado Prático</span>
-                                    <span id="scenario-result-highlight" class="text-lg font-semibold text-emerald-400">+4,8 p.p. no Ebitda</span>
-                                </div>
-                                <a href="#contato" class="text-sm font-semibold text-arlo-gold hover:text-arlo-goldHover transition-colors inline-flex items-center gap-1.5">
-                                    <span>Avaliar na minha empresa</span>
-                                    <span aria-hidden="true">→</span>
-                                </a>
-                            </div>
-                        </div>
-
-                    </div>
-
-                    <!-- Rodapé Comparativo Visual -->
-                    <div class="mt-7 pt-6 border-t border-arlo-border grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                        <div class="lg:col-span-4">
-                            <span class="font-mono text-xs uppercase tracking-[0.16em] text-arlo-gold font-medium block">Visualização Executiva Limpa</span>
-                            <p id="scenario-chart-caption" class="text-sm text-arlo-textBody mt-1.5 leading-relaxed">
-                                Comparativo entre a percepção anterior da diretoria e a radiografia real entregue pela ARLO.
-                            </p>
-                        </div>
-                        <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div class="bg-arlo-bg p-4 rounded-arlo-md border border-arlo-border">
-                                <div class="flex justify-between items-baseline gap-2 text-xs sm:text-sm mb-2">
-                                    <span id="bar-1-label" class="text-arlo-textBody">Antes: Margem Real Pré-Ajuste (Oculta)</span>
-                                    <span id="bar-1-value" class="font-mono text-arlo-textPrimary font-semibold shrink-0">14,2%</span>
-                                </div>
-                                <div class="w-full h-2 bg-white/[0.06] rounded-full overflow-hidden">
-                                    <div id="bar-1-fill" class="h-full bg-slate-600 transition-all duration-500 rounded-full" style="width: 45%"></div>
-                                </div>
-                            </div>
-                            <div class="bg-arlo-bg p-4 rounded-arlo-md border border-arlo-borderGold">
-                                <div class="flex justify-between items-baseline gap-2 text-xs sm:text-sm mb-2">
-                                    <span id="bar-2-label" class="text-arlo-textPrimary font-medium">Depois: Margem Real Pós-Ajuste ARLO</span>
-                                    <span id="bar-2-value" class="font-mono text-arlo-gold font-semibold shrink-0">19,0%</span>
-                                </div>
-                                <div class="w-full h-2 bg-white/[0.06] rounded-full overflow-hidden">
-                                    <div id="bar-2-fill" class="h-full bg-arlo-gold transition-all duration-500 rounded-full" style="width: 68%"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- ==========================================
-             SEÇÃO 3: PERGUNTAS QUE RESPONDEMOS (#perguntas)
-        =========================================== -->
-        <section id="perguntas" class="py-20 lg:py-28 border-t border-arlo-border bg-arlo-surface/40">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-                <div class="max-w-3xl space-y-4 reveal">
-                    <div class="inline-flex items-center gap-3">
-                        <span class="w-8 h-[1px] bg-arlo-gold"></span>
-                        <span class="font-mono text-xs uppercase tracking-[0.22em] text-arlo-gold font-medium">Clareza Estratégica</span>
-                    </div>
-                    <h2 class="text-2xl sm:text-4xl font-light text-arlo-textPrimary tracking-[-0.02em] leading-[1.2]">
-                        Perguntas que todo dono de empresa faz — <span class="font-display font-medium text-arlo-gold">e que nós respondemos com precisão.</span>
-                    </h2>
-                    <p class="text-arlo-textBody text-base sm:text-lg leading-relaxed pt-1">
-                        Se você já se fez alguma das perguntas abaixo em uma reunião de diretoria e não teve uma resposta confiável em menos de 5 minutos, sua empresa possui uma oportunidade clara com a ARLO.
+                <!-- Nota Discreta + CTA Centralizado -->
+                <div class="mt-10 text-center space-y-6">
+                    <p class="text-sm text-[#64748B]">
+                        Soluções adaptadas à realidade de restaurantes, mercados, lojas de materiais de construção e pequenos comércios.
                     </p>
-                </div>
-
-                <!-- Grid 6 Perguntas Executivas -->
-                <div class="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-
-                    <article class="executive-card p-7 space-y-4 flex flex-col justify-between reveal">
-                        <div class="space-y-3">
-                            <span class="font-mono text-xs text-arlo-gold uppercase tracking-[0.16em] font-medium block">01 / LUCRO REAL</span>
-                            <h3 class="text-base sm:text-lg font-semibold text-arlo-textPrimary leading-snug">
-                                "Quais clientes ou produtos realmente deixam lucro líquido após todos os custos ocultos?"
-                            </h3>
-                        </div>
-                        <p class="text-sm sm:text-base text-arlo-textBody leading-relaxed pt-3 border-t border-arlo-border">
-                            Identificamos exatamente quem financia o seu crescimento e quem apenas infla o faturamento consumindo estrutura.
-                        </p>
-                    </article>
-
-                    <article class="executive-card p-7 space-y-4 flex flex-col justify-between reveal">
-                        <div class="space-y-3">
-                            <span class="font-mono text-xs text-arlo-gold uppercase tracking-[0.16em] font-medium block">02 / PRECIFICAÇÃO</span>
-                            <h3 class="text-base sm:text-lg font-semibold text-arlo-textPrimary leading-snug">
-                                "Se reajustarmos nosso preço em 5% ou reduzirmos o desconto máximo, qual o impacto no lucro final?"
-                            </h3>
-                        </div>
-                        <p class="text-sm sm:text-base text-arlo-textBody leading-relaxed pt-3 border-t border-arlo-border">
-                            Modelamos cenários baseados no seu histórico de vendas para que você altere preços com segurança matemática, não no escuro.
-                        </p>
-                    </article>
-
-                    <article class="executive-card p-7 space-y-4 flex flex-col justify-between reveal">
-                        <div class="space-y-3">
-                            <span class="font-mono text-xs text-arlo-gold uppercase tracking-[0.16em] font-medium block">03 / DINÂMICA DE CAIXA</span>
-                            <h3 class="text-base sm:text-lg font-semibold text-arlo-textPrimary leading-snug">
-                                "Por que a empresa teve lucro contábil no trimestre, mas o saldo em caixa diminuiu?"
-                            </h3>
-                        </div>
-                        <p class="text-sm sm:text-base text-arlo-textBody leading-relaxed pt-3 border-t border-arlo-border">
-                            Rastreamos onde o capital de giro está ficando retido: prazos desbalanceados, estoque parado ou inadimplência setorial.
-                        </p>
-                    </article>
-
-                    <article class="executive-card p-7 space-y-4 flex flex-col justify-between reveal">
-                        <div class="space-y-3">
-                            <span class="font-mono text-xs text-arlo-gold uppercase tracking-[0.16em] font-medium block">04 / FORÇA COMERCIAL</span>
-                            <h3 class="text-base sm:text-lg font-semibold text-arlo-textPrimary leading-snug">
-                                "Quais clientes ativos dão sinais silenciosos de que vão reduzir ou parar de comprar nos próximos 60 dias?"
-                            </h3>
-                        </div>
-                        <p class="text-sm sm:text-base text-arlo-textBody leading-relaxed pt-3 border-t border-arlo-border">
-                            Detectamos mudanças no padrão de frequência e tíquete médio antes que o cliente migre para a concorrência.
-                        </p>
-                    </article>
-
-                    <article class="executive-card p-7 space-y-4 flex flex-col justify-between reveal">
-                        <div class="space-y-3">
-                            <span class="font-mono text-xs text-arlo-gold uppercase tracking-[0.16em] font-medium block">05 / EFICIÊNCIA OPERACIONAL</span>
-                            <h3 class="text-base sm:text-lg font-semibold text-arlo-textPrimary leading-snug">
-                                "Onde estão os gargalos operacionais que encarecem nossa entrega sem agregar valor ao cliente?"
-                            </h3>
-                        </div>
-                        <p class="text-sm sm:text-base text-arlo-textBody leading-relaxed pt-3 border-t border-arlo-border">
-                            Cruzamos tempos de execução, retrabalho e custos fixos por centro de custo para encontrar folgas de capacidade.
-                        </p>
-                    </article>
-
-                    <article class="executive-card p-7 space-y-4 flex flex-col justify-between reveal">
-                        <div class="space-y-3">
-                            <span class="font-mono text-xs text-arlo-gold uppercase tracking-[0.16em] font-medium block">06 / EXPANSÃO SEGURA</span>
-                            <h3 class="text-base sm:text-lg font-semibold text-arlo-textPrimary leading-snug">
-                                "Qual perfil de cliente tem o menor custo de aquisição e o maior valor deixado ao longo do tempo?"
-                            </h3>
-                        </div>
-                        <p class="text-sm sm:text-base text-arlo-textBody leading-relaxed pt-3 border-t border-arlo-border">
-                            Direcionamos o investimento comercial e de marketing exatamente para o segmento que multiplica o retorno da empresa.
-                        </p>
-                    </article>
-
+                    <div>
+                        <a href="#contato" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg border border-arlo-borderGold text-arlo-gold text-base font-semibold hover:bg-arlo-gold hover:text-[#060608] transition-colors">
+                            <span>Conversar sobre o melhor plano</span>
+                            <span aria-hidden="true">→</span>
+                        </a>
+                    </div>
                 </div>
             </div>
         </section>
 
         <!-- ==========================================
-             SEÇÃO 4: METODOLOGIA (#metodologia)
+             SEÇÃO 4: CONTATO (#contato)
         =========================================== -->
-        <section id="metodologia" class="py-20 lg:py-28 border-t border-arlo-border relative">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-                <div class="max-w-3xl space-y-4 reveal">
-                    <div class="inline-flex items-center gap-3">
-                        <span class="w-8 h-[1px] bg-arlo-gold"></span>
-                        <span class="font-mono text-xs uppercase tracking-[0.22em] text-arlo-gold font-medium">Como Trabalhamos</span>
-                    </div>
-                    <h2 class="text-2xl sm:text-4xl font-light text-arlo-textPrimary tracking-[-0.02em] leading-[1.2]">
-                        Um processo fluido, confidencial e <span class="font-display font-medium text-arlo-gold">sem sobrecarregar sua equipe.</span>
+        <section id="contato" class="py-20 sm:py-28 border-t border-arlo-border">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="rounded-2xl bg-arlo-card border border-arlo-borderGold p-8 sm:p-14 text-center">
+                    <h2 class="font-display text-2xl sm:text-4xl font-medium text-[#F8FAFC] leading-snug">
+                        Vamos conversar sobre os números da sua empresa?
                     </h2>
-                    <p class="text-arlo-textBody text-base sm:text-lg leading-relaxed pt-1">
-                        Você não precisa ter "dados perfeitos" nem parar sua operação para começar. Nós assumimos o trabalho pesado de estruturação e entregamos a inteligência pronta para uso.
+
+                    <p class="mt-4 text-base sm:text-lg text-[#94A3B8] leading-relaxed max-w-xl mx-auto">
+                        Agende uma conversa inicial gratuita de 20 minutos para entendermos seu cenário e apontar por onde começar.
                     </p>
-                </div>
 
-                <!-- 4 Etapas -->
-                <div class="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="mt-9 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-4">
+                        <a href="https://wa.me/5518997451714?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20ARLO%20Intelligence%20e%20gostaria%20de%20conversar%20sobre%20meu%20neg%C3%B3cio."
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-lg bg-arlo-gold text-[#060608] text-base font-semibold hover:bg-arlo-goldHover transition-colors">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"></path>
+                            </svg>
+                            <span>Chamar no WhatsApp</span>
+                        </a>
 
-                    <div class="executive-card p-7 reveal">
-                        <div class="flex items-center justify-between pb-4 mb-5 border-b border-arlo-border">
-                            <span class="font-display text-2xl text-arlo-gold font-semibold">01</span>
-                            <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-arlo-textMeta font-medium">Alinhamento</span>
-                        </div>
-                        <h3 class="text-lg font-semibold text-arlo-textPrimary mb-2.5">Entendimento do Momento</h3>
-                        <p class="text-sm sm:text-base text-arlo-textBody leading-relaxed">
-                            Conversamos diretamente com os sócios ou diretores para mapear as dores prioritárias, metas do negócio e as perguntas críticas que precisam de resposta.
-                        </p>
+                        <a href="mailto:arlointelligence@gmail.com"
+                           class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-lg border border-white/15 text-[#F8FAFC] text-base font-medium hover:border-arlo-gold/60 hover:bg-white/[0.03] transition-colors">
+                            <svg class="w-5 h-5 text-arlo-gold" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"></path>
+                            </svg>
+                            <span>Enviar E-mail</span>
+                        </a>
                     </div>
 
-                    <div class="executive-card p-7 reveal">
-                        <div class="flex items-center justify-between pb-4 mb-5 border-b border-arlo-border">
-                            <span class="font-display text-2xl text-arlo-gold font-semibold">02</span>
-                            <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-arlo-textMeta font-medium">Coleta Limpa</span>
-                        </div>
-                        <h3 class="text-lg font-semibold text-arlo-textPrimary mb-2.5">Organização dos Dados</h3>
-                        <p class="text-sm sm:text-base text-arlo-textBody leading-relaxed">
-                            Conectamos ou extraímos as informações que sua empresa já possui (ERP, CRM, extratos ou planilhas internas) sob sigilo absoluto (NDA), higienizando inconsistências.
-                        </p>
+                    <div class="mt-7">
+                        <a href="https://www.instagram.com/arlointelligence/?utm_source=ig_web_button_share_sheet"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="inline-flex items-center gap-2 text-xs sm:text-sm text-[#64748B] hover:text-arlo-gold transition-colors">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"></path>
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                            </svg>
+                            <span>@arlointelligence</span>
+                        </a>
                     </div>
-
-                    <div class="executive-card p-7 reveal">
-                        <div class="flex items-center justify-between pb-4 mb-5 border-b border-arlo-border">
-                            <span class="font-display text-2xl text-arlo-gold font-semibold">03</span>
-                            <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-arlo-textMeta font-medium">Laboratório ARLO</span>
-                        </div>
-                        <h3 class="text-lg font-semibold text-arlo-textPrimary mb-2.5">Cruzamento & Modelagem</h3>
-                        <p class="text-sm sm:text-base text-arlo-textBody leading-relaxed">
-                            Aplicamos engenharia analítica e visão de negócios para cruzar variáveis financeiras, operacionais e comerciais, revelando padrões invisíveis no dia a dia.
-                        </p>
-                    </div>
-
-                    <div class="executive-card p-7 reveal">
-                        <div class="flex items-center justify-between pb-4 mb-5 border-b border-arlo-border">
-                            <span class="font-display text-2xl text-arlo-gold font-semibold">04</span>
-                            <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-arlo-textMeta font-medium">Decisão</span>
-                        </div>
-                        <h3 class="text-lg font-semibold text-arlo-textPrimary mb-2.5">Entrega Executiva & Plano</h3>
-                        <p class="text-sm sm:text-base text-arlo-textBody leading-relaxed">
-                            Entregamos diagnósticos objetivos, painéis contínuos de acompanhamento e recomendações práticas para execução imediata pela gestão.
-                        </p>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- ==========================================
-              SEÇÃO 5: QUEM SOMOS (#quem-somos)
-        =========================================== -->
-        <section id="quem-somos" class="py-20 lg:py-28 border-t border-arlo-border bg-arlo-surface/40 relative">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-                <!-- Cabeçalho -->
-                <div class="max-w-3xl space-y-4 reveal">
-                    <div class="inline-flex items-center gap-3">
-                        <span class="w-8 h-[1px] bg-arlo-gold"></span>
-                        <span class="font-mono text-xs uppercase tracking-[0.22em] text-arlo-gold font-medium">Liderança & Rigor Analítico</span>
-                    </div>
-                    <h2 class="text-2xl sm:text-4xl font-light text-arlo-textPrimary tracking-[-0.02em] leading-[1.2]">
-                        A precisão dos métodos analíticos a serviço da <span class="font-display font-medium text-arlo-gold">decisão do empresário.</span>
-                    </h2>
-                    <p class="text-arlo-textBody text-base sm:text-lg leading-relaxed pt-1">
-                        A ARLO Intelligence nasce da convicção de que empresas não precisam de mais relatórios confusos, mas de capacidade analítica profunda aplicada diretamente ao lucro e à eficiência operacional.
-                    </p>
-                </div>
-
-                <!-- Grid: Liderança + 3 Princípios -->
-                <div class="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-
-                    <!-- Cartão do Fundador -->
-                    <div class="lg:col-span-5 executive-card p-7 sm:p-8 flex flex-col justify-between reveal">
-                        <div class="space-y-6">
-                            <div class="flex items-center gap-4">
-                                <div class="w-14 h-14 rounded-arlo-md bg-arlo-goldSoft border border-arlo-borderGold flex items-center justify-center text-arlo-gold font-display text-lg font-semibold shrink-0">
-                                    AL
-                                </div>
-                                <div>
-                                    <h3 class="text-lg sm:text-xl font-semibold text-arlo-textPrimary">Astolfo Rezende Lameu</h3>
-                                    <p class="font-mono text-[11px] text-arlo-gold uppercase tracking-[0.14em] mt-1 font-medium">Liderança em Inteligência & Estratégia</p>
-                                </div>
-                            </div>
-
-                            <p class="text-sm sm:text-base text-arlo-textBody leading-relaxed">
-                                Formação em Economia com ênfase em métodos quantitativos, econometria e análise de séries temporais. Atuação voltada a planejamento financeiro, controle de desvios orçamentários e desenho de arquiteturas de dados executivas para suporte a decisões de alto impacto.
-                            </p>
-
-                            <ul class="pt-5 border-t border-arlo-border space-y-2.5 text-sm text-[#CBD5E1]">
-                                <li class="flex items-start gap-2.5">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-arlo-gold mt-2 shrink-0"></span>
-                                    <span>Modelagem financeira e proteção de margem de contribuição</span>
-                                </li>
-                                <li class="flex items-start gap-2.5">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-arlo-gold mt-2 shrink-0"></span>
-                                    <span>Governança de métricas de vendas, retenção e expansão de carteira</span>
-                                </li>
-                                <li class="flex items-start gap-2.5">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-arlo-gold mt-2 shrink-0"></span>
-                                    <span>Integração de dados com foco em velocidade para a diretoria</span>
-                                </li>
-                            </ul>
-                        </div>
-
-                        <div class="pt-6 mt-8 border-t border-arlo-border flex items-center justify-between gap-2">
-                            <span class="font-mono text-[11px] text-arlo-textMeta uppercase tracking-wider">Atendimento Consultivo Direto</span>
-                            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-arlo-gold hover:text-arlo-goldHover transition-colors inline-flex items-center gap-1">
-                                <span>LinkedIn</span>
-                                <span aria-hidden="true">↗</span>
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Os 3 Princípios de Atuação -->
-                    <div class="lg:col-span-7 flex flex-col justify-between gap-5 reveal">
-
-                        <div class="executive-card p-6 sm:p-7 space-y-2.5">
-                            <div class="flex items-center gap-3.5">
-                                <div class="w-8 h-8 rounded-arlo-sm bg-arlo-goldSoft border border-arlo-borderGold flex items-center justify-center text-arlo-gold text-xs font-mono font-semibold shrink-0">01</div>
-                                <h4 class="text-base sm:text-lg font-semibold text-arlo-textPrimary">Sigilo Absoluto e Governança de Dados</h4>
-                            </div>
-                            <p class="text-sm sm:text-base text-arlo-textBody leading-relaxed sm:pl-11">
-                                Seus registros de faturamento, custos e clientes são tratados sob acordos formais de confidencialidade (NDA). Os dados permanecem sob total governança e propriedade da sua empresa, em estrita conformidade com a LGPD.
-                            </p>
-                        </div>
-
-                        <div class="executive-card p-6 sm:p-7 space-y-2.5">
-                            <div class="flex items-center gap-3.5">
-                                <div class="w-8 h-8 rounded-arlo-sm bg-arlo-goldSoft border border-arlo-borderGold flex items-center justify-center text-arlo-gold text-xs font-mono font-semibold shrink-0">02</div>
-                                <h4 class="text-base sm:text-lg font-semibold text-arlo-textPrimary">Pragmatismo Econômico sobre Complexidade Estética</h4>
-                            </div>
-                            <p class="text-sm sm:text-base text-arlo-textBody leading-relaxed sm:pl-11">
-                                Não criamos gráficos apenas para visualização. Cada análise tem como objetivo único responder onde sua empresa perde rentabilidade, onde existe capital de giro retido e quais alavancas geram mais Ebitda.
-                            </p>
-                        </div>
-
-                        <div class="executive-card p-6 sm:p-7 space-y-2.5">
-                            <div class="flex items-center gap-3.5">
-                                <div class="w-8 h-8 rounded-arlo-sm bg-arlo-goldSoft border border-arlo-borderGold flex items-center justify-center text-arlo-gold text-xs font-mono font-semibold shrink-0">03</div>
-                                <h4 class="text-base sm:text-lg font-semibold text-arlo-textPrimary">Modelo Boutique: Sem Intermediários</h4>
-                            </div>
-                            <p class="text-sm sm:text-base text-arlo-textBody leading-relaxed sm:pl-11">
-                                O empresário e sua diretoria conversam diretamente com os especialistas analíticos responsáveis pela arquitetura e auditoria dos modelos, garantindo alinhamento executivo ágil e sem ruídos operacionais.
-                            </p>
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-        </section>
-
-        <!-- ==========================================
-             SEÇÃO 6: CONTATO EXECUTIVO (#contato)
-        =========================================== -->
-        <section id="contato" class="py-20 lg:py-28 border-t border-arlo-border bg-architectural-grid relative">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-
-                    <!-- Coluna Esquerda: Contexto e Canais Diretos -->
-                    <div class="lg:col-span-5 space-y-7 reveal">
-                        <div class="space-y-4">
-                            <div class="inline-flex items-center gap-3">
-                                <span class="w-8 h-[1px] bg-arlo-gold"></span>
-                                <span class="font-mono text-xs uppercase tracking-[0.22em] text-arlo-gold font-medium">Contato Direto</span>
-                            </div>
-                            <h2 class="text-2xl sm:text-4xl font-light text-arlo-textPrimary tracking-[-0.02em] leading-[1.2]">
-                                Vamos conversar sobre o momento da <span class="font-display font-medium text-arlo-gold">sua empresa.</span>
-                            </h2>
-                            <p class="text-arlo-textBody text-base sm:text-lg leading-relaxed pt-1">
-                                Sem apresentações engessadas ou jargões técnicos. Conte-nos brevemente qual área do seu negócio pede mais clareza hoje e retornaremos para uma conversa inicial.
-                            </p>
-                        </div>
-
-                        <!-- Etapas do Primeiro Contato -->
-                        <div class="executive-panel p-6 space-y-4">
-                            <h3 class="text-xs font-mono uppercase tracking-[0.18em] text-arlo-gold font-medium">Como funciona nosso primeiro contato</h3>
-                            <ul class="space-y-3 text-sm sm:text-base text-arlo-textBody">
-                                <li class="flex items-start gap-3">
-                                    <span class="font-mono text-xs text-arlo-gold font-semibold mt-1">01.</span>
-                                    <span>Você nos envia uma mensagem pelo formulário ao lado ou diretamente pelo nosso canal executivo.</span>
-                                </li>
-                                <li class="flex items-start gap-3">
-                                    <span class="font-mono text-xs text-arlo-gold font-semibold mt-1">02.</span>
-                                    <span>Retornamos rapidamente por WhatsApp ou E-mail para entender o contexto da sua empresa.</span>
-                                </li>
-                                <li class="flex items-start gap-3">
-                                    <span class="font-mono text-xs text-arlo-gold font-semibold mt-1">03.</span>
-                                    <span>Indicamos com transparência como os dados que você já tem podem responder ao seu desafio atual.</span>
-                                </li>
-                            </ul>
-                        </div>
-
-                        <!-- Canais Diretos -->
-                        <div class="space-y-3.5">
-                            <p class="font-mono text-xs uppercase tracking-[0.18em] text-arlo-textMeta font-medium">Canais Diretos ARLO Intelligence</p>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
-                                <a href="mailto:arlointelligence@gmail.com" class="flex items-center gap-4 p-4 rounded-arlo-md bg-arlo-surface border border-arlo-border hover:border-arlo-borderGold transition-all group">
-                                    <div class="w-10 h-10 rounded-arlo-sm bg-arlo-goldSoft border border-arlo-borderGold flex items-center justify-center text-arlo-gold shrink-0">
-                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
-                                        </svg>
-                                    </div>
-                                    <div class="min-w-0">
-                                        <span class="block text-[11px] font-mono uppercase tracking-wider text-arlo-textMeta">E-mail Corporativo</span>
-                                        <span class="text-sm sm:text-base font-medium text-arlo-textPrimary group-hover:text-arlo-gold transition-colors truncate block">arlointelligence@gmail.com</span>
-                                    </div>
-                                </a>
-
-                                <a href="https://www.instagram.com/arlointelligence/?utm_source=ig_web_button_share_sheet" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-4 rounded-arlo-md bg-arlo-surface border border-arlo-border hover:border-arlo-borderGold transition-all group">
-                                    <div class="w-10 h-10 rounded-arlo-sm bg-arlo-goldSoft border border-arlo-borderGold flex items-center justify-center text-arlo-gold shrink-0">
-                                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-                                        </svg>
-                                    </div>
-                                    <div class="min-w-0">
-                                        <span class="block text-[11px] font-mono uppercase tracking-wider text-arlo-textMeta">Instagram Oficial</span>
-                                        <span class="text-sm sm:text-base font-medium text-arlo-textPrimary group-hover:text-arlo-gold transition-colors truncate block">@arlointelligence</span>
-                                    </div>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Coluna Direita: Formulário de Contato -->
-                    <div class="lg:col-span-7 reveal px-1 sm:px-2 lg:px-0">
-                        <div class="executive-panel p-6 sm:p-9 arlo-double-frame">
-                            <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-5">
-
-                                <!-- Alerta Inline de Erro (Oculto por padrão) -->
-                                <div id="contact-error" role="alert" class="hidden p-4 rounded-arlo-md bg-red-500/10 border border-red-500/30 text-red-300 text-sm flex items-start gap-3">
-                                    <svg class="w-5 h-5 text-red-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"></path>
-                                    </svg>
-                                    <span id="contact-error-text">Ocorreu um erro ao enviar a sua solicitação. Por favor, tente novamente ou utilize o e-mail direto ao lado.</span>
-                                </div>
-
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                                    <div>
-                                        <label for="nome" class="block text-xs font-mono uppercase tracking-[0.14em] text-arlo-textPrimary font-medium mb-2">Seu Nome *</label>
-                                        <input type="text" id="nome" name="nome" required autocomplete="name" placeholder="Ex: Roberto Almeida"
-                                            class="executive-input w-full px-4 py-3 text-sm sm:text-base">
-                                    </div>
-                                    <div>
-                                        <label for="empresa" class="block text-xs font-mono uppercase tracking-[0.14em] text-arlo-textPrimary font-medium mb-2">Empresa & Cargo *</label>
-                                        <input type="text" id="empresa" name="empresa" required autocomplete="organization" placeholder="Ex: Diretor / Sócio na Empresa X"
-                                            class="executive-input w-full px-4 py-3 text-sm sm:text-base">
-                                    </div>
-                                </div>
-
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                                    <div>
-                                        <label for="contato-retorno" class="block text-xs font-mono uppercase tracking-[0.14em] text-arlo-textPrimary font-medium mb-2">WhatsApp ou E-mail para Retorno *</label>
-                                        <input type="text" id="contato-retorno" name="contato_retorno" required placeholder="(11) 99999-9999 ou seu@email.com"
-                                            class="executive-input w-full px-4 py-3 text-sm sm:text-base">
-                                    </div>
-                                    <div>
-                                        <label for="segmento" class="block text-xs font-mono uppercase tracking-[0.14em] text-arlo-textPrimary font-medium mb-2">Porte / Segmento da Empresa</label>
-                                        <select id="segmento" name="segmento" class="executive-input w-full px-4 py-3 text-sm sm:text-base">
-                                            <option value="Indústria / Distribuição">Indústria ou Distribuição</option>
-                                            <option value="Serviços B2B">Serviços B2B / Consultoria</option>
-                                            <option value="Comércio / Varejo">Comércio ou Redes</option>
-                                            <option value="Tecnologia / Saúde / Outros">Tecnologia, Saúde ou Outros</option>
-                                        </select>
-                                    </div>
-                                </div>
-
-                                <!-- Chips de Interesse -->
-                                <div>
-                                    <span class="block text-xs font-mono uppercase tracking-[0.14em] text-arlo-textPrimary font-medium mb-2.5">Qual tema mais interessa no momento?</span>
-                                    <div class="flex flex-wrap gap-2" id="topic-chips" role="group" aria-label="Temas de interesse">
-                                        <button type="button" onclick="toggleChip(this)" data-topic="Margem & Financeiro" aria-pressed="true" class="topic-chip is-selected">
-                                            Entender Margens & Lucro Real
-                                        </button>
-                                        <button type="button" onclick="toggleChip(this)" data-topic="Dashboards & Indicadores" aria-pressed="false" class="topic-chip">
-                                            Organizar Indicadores / Painel Executivo
-                                        </button>
-                                        <button type="button" onclick="toggleChip(this)" data-topic="Inteligência Comercial" aria-pressed="false" class="topic-chip">
-                                            Eficiência Comercial & Clientes
-                                        </button>
-                                        <button type="button" onclick="toggleChip(this)" data-topic="Diagnóstico Geral" aria-pressed="false" class="topic-chip">
-                                            Quero um Diagnóstico Inicial
-                                        </button>
-                                    </div>
-                                </div>
-
-                                <div>
-                                    <label for="mensagem" class="block text-xs font-mono uppercase tracking-[0.14em] text-arlo-textPrimary font-medium mb-2">Contexto Breve (Opcional)</label>
-                                    <textarea id="mensagem" name="mensagem" rows="3" placeholder="Conte-nos em poucas linhas o que você gostaria de enxergar com mais clareza na sua empresa..."
-                                        class="executive-input w-full px-4 py-3 text-sm sm:text-base"></textarea>
-                                </div>
-
-                                <div class="pt-4 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-arlo-border">
-                                    <p class="text-xs sm:text-sm text-arlo-textBody flex items-center gap-2">
-                                        <svg class="w-4 h-4 text-arlo-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
-                                        </svg>
-                                        <span>Suas informações são tratadas com sigilo executivo.</span>
-                                    </p>
-                                    <button type="submit" id="contact-submit-btn" class="btn-primary-gold group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-arlo-md font-semibold text-sm sm:text-base tracking-wide">
-                                        <span>Enviar Mensagem para a ARLO</span>
-                                        <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
-                                        </svg>
-                                    </button>
-                                </div>
-                            </form>
-
-                            <!-- Feedback de Sucesso (Oculto inicialmente) -->
-                            <div id="contact-success" aria-live="polite" class="hidden py-10 text-center space-y-5">
-                                <div class="w-14 h-14 rounded-full bg-arlo-goldSoft border border-arlo-borderGold flex items-center justify-center mx-auto text-arlo-gold">
-                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                    </svg>
-                                </div>
-                                <div class="space-y-2 max-w-md mx-auto">
-                                    <p class="font-mono text-xs uppercase tracking-[0.20em] text-arlo-gold font-medium">Solicitação Enviada</p>
-                                    <h3 class="text-2xl font-semibold text-arlo-textPrimary">Obrigado pelo interesse na ARLO Intelligence.</h3>
-                                    <p class="text-sm sm:text-base text-arlo-textBody leading-relaxed">
-                                        Recebemos as informações de <strong id="success-nome" class="text-arlo-textPrimary"></strong> (<strong id="success-empresa" class="text-arlo-textPrimary"></strong>). Nossa equipe analisará o contexto enviado e entrará em contato em breve através de <strong id="success-retorno" class="text-arlo-textPrimary"></strong>.
-                                    </p>
-                                </div>
-                                <div class="pt-2">
-                                    <button type="button" onclick="resetContactForm()" class="btn-secondary-ghost px-5 py-2.5 rounded-arlo-md text-xs font-mono uppercase tracking-wider">
-                                        Enviar nova mensagem
-                                    </button>
-                                </div>
-                            </div>
-
-                        </div>
-                    </div>
-
                 </div>
             </div>
         </section>
     </main>
 
     <!-- ==========================================
-          FOOTER
+         RODAPÉ MINIMALISTA
     =========================================== -->
-    <footer class="bg-arlo-bg border-t border-arlo-border py-14">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-8">
-
-            <!-- Assinatura da Marca -->
-            <div class="flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left">
-                <img src="logo.png" alt="ARLO Intelligence Logo" class="h-16 sm:h-20 w-auto object-contain mix-blend-screen transition-transform duration-300 hover:scale-105">
-                <div>
-                    <p class="font-display text-base sm:text-lg tracking-[0.26em] text-arlo-textPrimary font-medium">ARLO INTELLIGENCE</p>
-                    <p class="text-sm text-arlo-textBody mt-1 max-w-sm">"A resposta que sua empresa precisa, nos dados que você já tem."</p>
-                </div>
-            </div>
-
-            <!-- Links e Copyright -->
-            <div class="flex flex-col md:items-end items-center gap-4 text-xs text-arlo-textMeta">
-                <nav class="flex flex-wrap items-center justify-center md:justify-end gap-6 text-sm text-arlo-textBody" aria-label="Links do Rodapé">
-                    <a href="#solucoes" class="hover:text-arlo-gold transition-colors">O Que Fazemos</a>
-                    <a href="#exemplos" class="hover:text-arlo-gold transition-colors">Na Prática</a>
-                    <a href="#quem-somos" class="hover:text-arlo-gold transition-colors">Quem Somos</a>
-                    <a href="#contato" class="hover:text-arlo-gold transition-colors">Contato</a>
-                    <a href="#topo" class="hover:text-arlo-textPrimary transition-colors font-mono text-xs uppercase tracking-wider">Topo ↑</a>
-                </nav>
-
-                <a href="https://www.instagram.com/arlointelligence/?utm_source=ig_web_button_share_sheet"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="inline-flex items-center gap-2.5 px-4 py-2 rounded-arlo-md bg-arlo-surface hover:bg-arlo-elevated border border-arlo-border hover:border-arlo-borderGold text-arlo-textBody hover:text-arlo-textPrimary transition-all group"
-                   aria-label="Instagram Oficial ARLO Intelligence">
-                    <svg class="w-4 h-4 text-arlo-gold transition-transform duration-300 group-hover:scale-110" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-                    </svg>
-                    <span class="font-medium text-xs text-arlo-textPrimary tracking-wide">Instagram</span>
-                    <span class="text-xs font-mono text-arlo-gold">@arlointelligence</span>
-                </a>
-
-                <p class="text-arlo-textMeta">© <span id="current-year">2026</span> ARLO Intelligence. Todos os direitos reservados.</p>
-            </div>
+    <footer class="border-t border-arlo-border py-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-[#64748B] text-center sm:text-left">
+            <p>
+                <strong class="font-display font-medium tracking-[0.14em] text-[#F8FAFC]">ARLO Intelligence</strong>
+                <span class="mx-2 text-white/20">•</span>
+                <span>arlointelligence.com.br</span>
+            </p>
+            <p>
+                <span>Araraquara, SP — Atendimento presencial e remoto</span>
+                <span class="mx-2 text-white/20">•</span>
+                <span>© 2026</span>
+            </p>
         </div>
     </footer>
 
-    <!-- Banner Flutuante de Consentimento LGPD -->
-    <div id="cookie-banner" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:max-w-md z-50 p-5 rounded-arlo-lg glass-header border border-arlo-border shadow-arlo-card transition-all duration-500 translate-y-32 opacity-0 pointer-events-none">
-        <div class="flex flex-col gap-3.5">
-            <p class="text-xs sm:text-sm text-arlo-textBody leading-relaxed">
-                Utilizamos métricas anônimas de navegação para aprimorar a experiência executiva da plataforma, em conformidade com as diretrizes de governança da LGPD.
-            </p>
-            <div class="flex items-center justify-end gap-3 pt-1">
-                <button id="accept-cookies" type="button" class="btn-primary-gold px-5 py-2 rounded-arlo-sm font-semibold text-xs tracking-wide">
-                    Concordar e Fechar
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- ==========================================
-         JAVASCRIPT: INTERATIVIDADE & ANIMAÇÕES
-    =========================================== -->
+    <!-- Menu Mobile Simples -->
     <script>
-        // Ano Dinâmico no Rodapé
-        document.getElementById('current-year').textContent = new Date().getFullYear();
-
-        // Estado do Header ao Rolar
-        const navbar = document.getElementById('navbar');
-        const updateNavbarScroll = () => {
-            if (!navbar) return;
-            navbar.classList.toggle('is-scrolled', window.scrollY > 24);
-        };
-        window.addEventListener('scroll', updateNavbarScroll, { passive: true });
-        updateNavbarScroll();
-
-        // Menu Mobile / Tablet
         const mobileMenuBtn = document.getElementById('mobile-menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
         const menuIconOpen = document.getElementById('menu-icon-open');
         const menuIconClose = document.getElementById('menu-icon-close');
 
-        const setMobileMenuState = (open) => {
+        const toggleMenu = (open) => {
             mobileMenu.classList.toggle('hidden', !open);
             menuIconOpen.classList.toggle('hidden', open);
             menuIconClose.classList.toggle('hidden', !open);
@@ -1528,275 +452,11 @@
         };
 
         mobileMenuBtn.addEventListener('click', () => {
-            setMobileMenuState(mobileMenu.classList.contains('hidden'));
+            toggleMenu(mobileMenu.classList.contains('hidden'));
         });
 
-        document.querySelectorAll('.mobile-nav-link').forEach(link => {
-            link.addEventListener('click', () => setMobileMenuState(false));
-        });
-
-        // Dados do Simulador Interativo ("Na Prática")
-        const scenarios = [
-            {
-                badge: "Cenário 01 • Indústria & Distribuição B2B",
-                title: "Faturamento em alta, mas geração de caixa estagnada",
-                rawTitle: "Notas fiscais no ERP + Planilhas de Frete e Comissões",
-                rawDesc: "A diretoria guiava as metas pela margem bruta de tabela (32,0%). Porém, descontos comerciais negociados caso a caso, frete fracionado por região e o custo financeiro do prazo de recebimento estavam dispersos em planilhas separadas.",
-                rawTags: ["Histórico de Vendas", "Tabela de Custos", "Relatório de Fretes"],
-                diagTitle: "Mapeamento de Margem de Contribuição Real por Pedido",
-                diagDesc: "Ao unificar as bases, a ARLO revelou que 21,4% do volume faturado em grandes contas deixava margem de contribuição negativa após deduzir o custo financeiro do prazo médio de 75 dias e o frete real.",
-                metricLabel: "Faturamento com margem corroída:",
-                metricVal: "21,4% do volume",
-                actionTitle: "Nova Política de Pedido Mínimo e Alçada de Desconto",
-                actionDesc: "Com a radiografia por SKU e cliente em mãos, a direção ajustou a política de comissionamento (de faturamento bruto para margem de contribuição) e renegociou 14 contratos críticos de logística e prazo sem perder volume estratégico.",
-                resultHighlight: "+4,8 p.p. no Ebitda",
-                bar1Label: "Antes: Margem Real Pré-Ajuste (Oculta)",
-                bar1Value: "14,2%",
-                bar1Width: "45%",
-                bar2Label: "Depois: Margem Real Pós-Ajuste ARLO",
-                bar2Value: "19,0%",
-                bar2Width: "68%"
-            },
-            {
-                badge: "Cenário 02 • Serviços B2B & Vendas Recorrentes",
-                title: "Equipe comercial sobrecarregada e crescimento lento na carteira",
-                rawTitle: "Histórico de Pedidos no CRM + Cadastro de Clientes Ativos",
-                rawDesc: "A empresa possuía 800 clientes no histórico de 3 anos (sendo 210 ativos), mas a equipe comercial concentrava 80% do tempo atendendo apenas as mesmas 50 contas ou tentando prospecção fria de alto custo.",
-                rawTags: ["Histórico de Pedidos", "Frequência de Compra", "Mix por Cliente"],
-                diagTitle: "Matriz de Potencial Oculto & Alerta Precoce de Inatividade",
-                diagDesc: "O cruzamento estatístico da ARLO identificou 64 clientes ativos da Linha A com perfil exato de compra para a Linha B (maior margem), além de 19 contas-chave que apresentavam queda silenciosa na frequência de pedidos.",
-                metricLabel: "Potencial anual mapeado na base:",
-                metricVal: "R$ 1,4M / ano na carteira",
-                actionTitle: "Roteiro Comercial Direcionado por Dados da Carteira",
-                actionDesc: "Em vez de aumentar o gasto com anúncios, a diretoria entregou um roteiro cirúrgico com essas 83 abordagens prioritárias (64 de expansão + 19 de retenção), elevando o tíquete médio e recuperando contas em 60 dias.",
-                resultHighlight: "+22% em Receita na Mesma Base",
-                bar1Label: "Antes: Abordagem Comercial sem Direcionamento",
-                bar1Value: "Conversão 7%",
-                bar1Width: "14%",
-                bar2Label: "Depois: Abordagem na Carteira Mapeada ARLO",
-                bar2Value: "Conversão 31%",
-                bar2Width: "62%"
-            },
-            {
-                badge: "Cenário 03 • Gestão Executiva & Controle Financeiro",
-                title: "Diretoria levava 10 dias úteis após o fim do mês para fechar os números reais",
-                rawTitle: "Extratos Bancários, Contas a Pagar/Receber e Metas em Excel",
-                rawDesc: "Cada área levava números diferentes para a reunião mensal. O fluxo de caixa não conciliava com o comercial, e os sócios só descobriam desvios de orçamento e necessidade de capital de giro duas semanas depois do fato.",
-                rawTags: ["Fluxo de Caixa", "DRE Gerencial", "Metas por Área"],
-                diagTitle: "Arquitetura Única de Indicadores & Painel Executivo Limpo",
-                diagDesc: "A ARLO conectou as origens de dados financeiras e operacionais, padronizou as regras de conciliação e construiu um painel executivo enxuto com os 7 indicadores críticos de caixa, ponto de equilíbrio e margem.",
-                metricLabel: "Tempo gasto no fechamento:",
-                metricVal: "Redução de 80% (de 10 para 2 dias)",
-                actionTitle: "Governança em Tempo Real e Previsibilidade de 90 Dias",
-                actionDesc: "A diretoria passou a acompanhar a projeção de fluxo de caixa para 90 dias, ponto de equilíbrio e realização de metas com atualização diária automática, antecipando decisões de compra e alocação de caixa.",
-                resultHighlight: "Previsibilidade de 90 Dias (D+1)",
-                bar1Label: "Antes: Fechamento Manual e Retroativo",
-                bar1Value: "10 dias úteis de atraso",
-                bar1Width: "25%",
-                bar2Label: "Depois: Governança Automatizada ARLO",
-                bar2Value: "Fechamento em D+1 (Diário)",
-                bar2Width: "90%"
-            }
-        ];
-
-        function selectScenario(index) {
-            const s = scenarios[index];
-            if (!s) return;
-
-            document.querySelectorAll('.scenario-tab').forEach((btn, i) => {
-                const isActive = i === index;
-                btn.classList.toggle('is-active', isActive);
-                btn.setAttribute('aria-selected', String(isActive));
-            });
-
-            document.getElementById('scenario-badge').textContent = s.badge;
-            document.getElementById('scenario-title').textContent = s.title;
-            document.getElementById('scenario-raw-title').textContent = s.rawTitle;
-            document.getElementById('scenario-raw-desc').textContent = s.rawDesc;
-            document.getElementById('scenario-diag-title').textContent = s.diagTitle;
-            document.getElementById('scenario-diag-desc').textContent = s.diagDesc;
-            document.getElementById('scenario-metric-label').textContent = s.metricLabel;
-            document.getElementById('scenario-metric-val').textContent = s.metricVal;
-            document.getElementById('scenario-action-title').textContent = s.actionTitle;
-            document.getElementById('scenario-action-desc').textContent = s.actionDesc;
-            document.getElementById('scenario-result-highlight').textContent = s.resultHighlight;
-
-            const tagsContainer = document.getElementById('scenario-raw-tags');
-            tagsContainer.innerHTML = '';
-            s.rawTags.forEach(tag => {
-                const span = document.createElement('span');
-                span.className = 'font-mono text-xs px-2.5 py-1 rounded-arlo-sm bg-white/[0.04] text-[#CBD5E1] border border-arlo-border';
-                span.textContent = tag;
-                tagsContainer.appendChild(span);
-            });
-
-            document.getElementById('bar-1-label').textContent = s.bar1Label;
-            document.getElementById('bar-1-value').textContent = s.bar1Value;
-            document.getElementById('bar-1-fill').style.width = s.bar1Width;
-            document.getElementById('bar-2-label').textContent = s.bar2Label;
-            document.getElementById('bar-2-value').textContent = s.bar2Value;
-            document.getElementById('bar-2-fill').style.width = s.bar2Width;
-
-            const showcase = document.getElementById('scenario-showcase');
-            showcase.classList.remove('scenario-transition');
-            void showcase.offsetWidth;
-            showcase.classList.add('scenario-transition');
-        }
-
-        // Seleção dos Chips de Tema no Formulário
-        function toggleChip(button) {
-            const isSelected = button.classList.toggle('is-selected');
-            button.setAttribute('aria-pressed', String(isSelected));
-        }
-
-        // Resetar Formulário para Nova Mensagem
-        function resetContactForm() {
-            const form = document.getElementById('contact-form');
-            const successBox = document.getElementById('contact-success');
-            const errorBox = document.getElementById('contact-error');
-            form.reset();
-            errorBox.classList.add('hidden');
-            successBox.classList.add('hidden');
-            form.classList.remove('hidden');
-        }
-
-        // Envio do Formulário via Web3Forms (Chave Preservada)
-        async function handleContactSubmit(event) {
-            event.preventDefault();
-
-            const nome = document.getElementById('nome').value.trim();
-            const empresa = document.getElementById('empresa').value.trim();
-            const retorno = document.getElementById('contato-retorno').value.trim();
-            const segmento = document.getElementById('segmento').value;
-            const mensagem = document.getElementById('mensagem').value.trim();
-
-            const selectedTopics = Array.from(document.querySelectorAll('.topic-chip.is-selected'))
-                .map(chip => chip.getAttribute('data-topic'));
-            const topicsStr = selectedTopics.length > 0 ? selectedTopics.join(', ') : 'Diagnóstico Geral';
-
-            const submitBtn = document.getElementById('contact-submit-btn');
-            const errorBox = document.getElementById('contact-error');
-            const errorText = document.getElementById('contact-error-text');
-            const originalBtnHtml = submitBtn ? submitBtn.innerHTML : '';
-
-            errorBox.classList.add('hidden');
-
-            if (submitBtn) {
-                submitBtn.disabled = true;
-                submitBtn.innerHTML = `
-                    <svg class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24" aria-hidden="true">
-                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
-                    </svg>
-                    <span>Enviando...</span>
-                `;
-            }
-
-            try {
-                const response = await fetch('https://api.web3forms.com/submit', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'Accept': 'application/json'
-                    },
-                    body: JSON.stringify({
-                        access_key: "c15c65fe-d84c-47ab-b44f-93076fa67f29",
-                        subject: `Contato Executivo ARLO Intelligence — ${empresa}`,
-                        from_name: nome,
-                        nome: nome,
-                        empresa: empresa,
-                        segmento: segmento,
-                        contato_retorno: retorno,
-                        topicos: topicsStr,
-                        mensagem: mensagem || 'Sem contexto adicional'
-                    })
-                });
-
-                if (!response.ok) {
-                    throw new Error('Falha no envio');
-                }
-
-                document.getElementById('success-nome').textContent = nome;
-                document.getElementById('success-empresa').textContent = empresa;
-                document.getElementById('success-retorno').textContent = retorno;
-
-                document.getElementById('contact-form').classList.add('hidden');
-                document.getElementById('contact-success').classList.remove('hidden');
-
-            } catch (error) {
-                console.error('Erro ao enviar formulário:', error);
-                errorText.textContent = 'Não foi possível concluir o envio agora. Verifique sua conexão e tente novamente, ou escreva diretamente para arlointelligence@gmail.com.';
-                errorBox.classList.remove('hidden');
-            } finally {
-                if (submitBtn) {
-                    submitBtn.disabled = false;
-                    submitBtn.innerHTML = originalBtnHtml;
-                }
-            }
-        }
-
-        // Scroll Reveal via IntersectionObserver (com unobserve para performance)
-        const revealObserver = new IntersectionObserver((entries, observer) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, {
-            threshold: 0.12,
-            rootMargin: "0px 0px -40px 0px"
-        });
-
-        document.querySelectorAll('.reveal').forEach(el => {
-            if (!el.classList.contains('visible')) {
-                revealObserver.observe(el);
-            }
-        });
-
-        // Scroll-Spy Leve para Links da Barra de Navegação
-        const navLinks = document.querySelectorAll('.nav-link[data-section]');
-        const trackedSections = Array.from(navLinks)
-            .map(link => document.getElementById(link.getAttribute('data-section')))
-            .filter(Boolean);
-
-        if (trackedSections.length > 0) {
-            const spyObserver = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        const activeId = entry.target.id;
-                        navLinks.forEach(link => {
-                            link.classList.toggle('is-active', link.getAttribute('data-section') === activeId);
-                        });
-                    }
-                });
-            }, {
-                rootMargin: "-35% 0px -55% 0px",
-                threshold: 0
-            });
-
-            trackedSections.forEach(section => spyObserver.observe(section));
-        }
-
-        // Controle do Banner de Cookies LGPD
-        document.addEventListener("DOMContentLoaded", function () {
-            const banner = document.getElementById("cookie-banner");
-            const acceptBtn = document.getElementById("accept-cookies");
-
-            if (banner && acceptBtn) {
-                if (!localStorage.getItem("arlo_cookies_accepted")) {
-                    setTimeout(() => {
-                        banner.classList.remove("translate-y-32", "opacity-0", "pointer-events-none");
-                        banner.classList.add("translate-y-0", "opacity-100");
-                    }, 1000);
-                }
-
-                acceptBtn.addEventListener("click", function () {
-                    localStorage.setItem("arlo_cookies_accepted", "true");
-                    banner.classList.add("translate-y-32", "opacity-0", "pointer-events-none");
-                    banner.classList.remove("translate-y-0", "opacity-100");
-                });
-            }
+        document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+            link.addEventListener('click', () => toggleMenu(false));
         });
     </script>
 </body>
