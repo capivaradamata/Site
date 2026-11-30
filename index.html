@@ -90,7 +90,7 @@
         .arlo-card {
             background-color: var(--bg-card);
             border: 1px solid var(--border-subtle);
-            transition: border-color 0.25s ease, transform 0.25s ease;
+            transition: border-color 0.25s cubic-bezier(0.22, 1, 0.36, 1), transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .arlo-card:hover {
@@ -98,9 +98,92 @@
             transform: translateY(-2px);
         }
 
+        .btn-gold {
+            transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .btn-gold:hover {
+            background-color: var(--accent-gold-hover);
+            transform: scale(1.03) translateY(-2px);
+            box-shadow: 0 10px 26px -6px rgba(245, 197, 24, 0.34), 0 0 18px -2px rgba(245, 197, 24, 0.20);
+        }
+
+        .btn-gold:active {
+            transform: scale(0.99) translateY(0);
+        }
+
+        .btn-outline {
+            transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .btn-outline:hover {
+            border-color: rgba(245, 197, 24, 0.65);
+            background-color: rgba(255, 255, 255, 0.05);
+            transform: scale(1.03) translateY(-2px);
+            box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.65);
+        }
+
+        .btn-outline:active {
+            transform: scale(0.99) translateY(0);
+        }
+
+        .btn-gold-outline {
+            transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .btn-gold-outline:hover {
+            background-color: var(--accent-gold);
+            border-color: var(--accent-gold);
+            color: var(--bg-primary);
+            transform: scale(1.03) translateY(-2px);
+            box-shadow: 0 10px 26px -6px rgba(245, 197, 24, 0.32), 0 0 18px -2px rgba(245, 197, 24, 0.18);
+        }
+
+        .btn-gold-outline:active {
+            transform: scale(0.99) translateY(0);
+        }
+
+        .nav-item {
+            display: inline-block;
+            transform-origin: center;
+            transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .nav-item:hover {
+            color: var(--text-primary);
+            transform: scale(1.04);
+        }
+
+        .brand-link {
+            transform-origin: left center;
+            transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .brand-link:hover {
+            transform: scale(1.03);
+        }
+
+        .interactive-link {
+            transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .interactive-link:hover {
+            color: var(--accent-gold);
+            transform: scale(1.04) translateY(-1px);
+        }
+
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
-            .arlo-card { transition: none; }
+            .arlo-card,
+            .btn-gold,
+            .btn-outline,
+            .btn-gold-outline,
+            .nav-item,
+            .brand-link,
+            .interactive-link {
+                transition: none;
+                transform: none;
+            }
         }
     </style>
 </head>
@@ -112,29 +195,26 @@
     <header class="fixed top-0 left-0 right-0 z-50 bg-[#060608]/85 backdrop-blur-md border-b border-arlo-border">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
 
-            <!-- Esquerda: Logo ARLO Intelligence -->
-            <a href="#topo" class="flex items-center gap-3 group rounded" aria-label="ARLO Intelligence - Início">
-                <img src="logo.png" alt="Logo ARLO Intelligence" class="h-10 sm:h-11 w-auto object-contain mix-blend-screen">
-                <span class="flex flex-col">
-                    <span class="font-display text-base sm:text-lg tracking-[0.26em] text-[#F8FAFC] font-medium leading-none">ARLO</span>
-                    <span class="text-[10px] tracking-[0.30em] text-arlo-gold uppercase font-medium mt-1 leading-none">Intelligence</span>
-                </span>
+            <!-- Esquerda: Marca Tipográfica ARLO Intelligence -->
+            <a href="#topo" class="brand-link inline-flex flex-col items-start rounded" aria-label="ARLO Intelligence, Início">
+                <span class="font-display text-base sm:text-lg tracking-[0.26em] text-[#F8FAFC] font-medium leading-none">ARLO</span>
+                <span class="text-[10px] tracking-[0.30em] text-arlo-gold uppercase font-medium mt-1 leading-none">Intelligence</span>
             </a>
 
             <!-- Direita: Navegação Desktop -->
             <div class="hidden md:flex items-center gap-8">
                 <nav class="flex items-center gap-7" aria-label="Navegação Principal">
-                    <a href="#sobre" class="text-sm font-medium text-[#94A3B8] hover:text-[#F8FAFC] transition-colors">Sobre</a>
-                    <a href="#solucoes" class="text-sm font-medium text-[#94A3B8] hover:text-[#F8FAFC] transition-colors">Soluções</a>
-                    <a href="#contato" class="text-sm font-medium text-[#94A3B8] hover:text-[#F8FAFC] transition-colors">Contato</a>
+                    <a href="#sobre" class="nav-item text-sm font-medium text-[#94A3B8]">Sobre</a>
+                    <a href="#solucoes" class="nav-item text-sm font-medium text-[#94A3B8]">Soluções</a>
+                    <a href="#contato" class="nav-item text-sm font-medium text-[#94A3B8]">Contato</a>
                 </nav>
-                <a href="#contato" class="inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-arlo-gold text-[#060608] text-sm font-semibold hover:bg-arlo-goldHover transition-colors">
+                <a href="#contato" class="btn-gold inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-arlo-gold text-[#060608] text-sm font-semibold">
                     Falar Conosco
                 </a>
             </div>
 
             <!-- Botão Menu Mobile (Hambúrguer) -->
-            <button id="mobile-menu-btn" type="button" class="md:hidden p-2 rounded-lg text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-white/[0.06] transition-colors" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu">
+            <button id="mobile-menu-btn" type="button" class="interactive-link md:hidden p-2 rounded-lg text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-white/[0.06]" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu">
                 <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"></path>
                 </svg>
@@ -150,7 +230,7 @@
             <a href="#solucoes" class="mobile-nav-link block px-4 py-3 rounded-lg text-base font-medium text-[#F8FAFC] hover:bg-white/[0.05] transition-colors">Soluções</a>
             <a href="#contato" class="mobile-nav-link block px-4 py-3 rounded-lg text-base font-medium text-[#F8FAFC] hover:bg-white/[0.05] transition-colors">Contato</a>
             <div class="pt-2">
-                <a href="#contato" class="mobile-nav-link w-full inline-flex items-center justify-center px-5 py-3 rounded-lg bg-arlo-gold text-[#060608] text-base font-semibold hover:bg-arlo-goldHover transition-colors">
+                <a href="#contato" class="mobile-nav-link btn-gold w-full inline-flex items-center justify-center px-5 py-3 rounded-lg bg-arlo-gold text-[#060608] text-base font-semibold">
                     Falar Conosco
                 </a>
             </div>
@@ -176,10 +256,10 @@
                 </p>
 
                 <div class="mt-10 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-4">
-                    <a href="#solucoes" class="inline-flex items-center justify-center px-7 py-3.5 rounded-lg bg-arlo-gold text-[#060608] text-base font-semibold hover:bg-arlo-goldHover transition-colors">
+                    <a href="#solucoes" class="btn-gold inline-flex items-center justify-center px-7 py-3.5 rounded-lg bg-arlo-gold text-[#060608] text-base font-semibold">
                         Conhecer as Soluções
                     </a>
-                    <a href="#contato" class="inline-flex items-center justify-center px-7 py-3.5 rounded-lg border border-white/15 text-[#F8FAFC] text-base font-medium hover:border-arlo-gold/60 hover:bg-white/[0.03] transition-colors">
+                    <a href="#contato" class="btn-outline inline-flex items-center justify-center px-7 py-3.5 rounded-lg border border-white/15 text-[#F8FAFC] text-base font-medium">
                         Entrar em Contato
                     </a>
                 </div>
@@ -239,7 +319,7 @@
                             Simples de entender e aplicar
                         </h3>
                         <p class="mt-3 text-sm sm:text-base text-[#94A3B8] leading-relaxed">
-                            Entregamos diagnósticos, precificação e painéis diretos ao ponto — sem jargões técnicos e com foco em retorno prático.
+                            Entregamos diagnósticos, precificação e painéis diretos ao ponto, sem jargões técnicos e com foco em retorno prático.
                         </p>
                     </article>
                 </div>
@@ -358,7 +438,7 @@
                         Soluções adaptadas à realidade de restaurantes, mercados, lojas de materiais de construção e pequenos comércios.
                     </p>
                     <div>
-                        <a href="#contato" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg border border-arlo-borderGold text-arlo-gold text-base font-semibold hover:bg-arlo-gold hover:text-[#060608] transition-colors">
+                        <a href="#contato" class="btn-gold-outline inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg border border-arlo-borderGold text-arlo-gold text-base font-semibold">
                             <span>Conversar sobre o melhor plano</span>
                             <span aria-hidden="true">→</span>
                         </a>
@@ -378,14 +458,14 @@
                     </h2>
 
                     <p class="mt-4 text-base sm:text-lg text-[#94A3B8] leading-relaxed max-w-xl mx-auto">
-                        Agende uma conversa inicial gratuita de 20 minutos para entendermos seu cenário e apontar por onde começar.
+                        Agende uma reunião inicial gratuita para entendermos o seu cenário e apontar por onde começar.
                     </p>
 
                     <div class="mt-9 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-4">
                         <a href="https://wa.me/5518997451714?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20ARLO%20Intelligence%20e%20gostaria%20de%20conversar%20sobre%20meu%20neg%C3%B3cio."
                            target="_blank"
                            rel="noopener noreferrer"
-                           class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-lg bg-arlo-gold text-[#060608] text-base font-semibold hover:bg-arlo-goldHover transition-colors">
+                           class="btn-gold inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-lg bg-arlo-gold text-[#060608] text-base font-semibold">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"></path>
                             </svg>
@@ -393,7 +473,7 @@
                         </a>
 
                         <a href="mailto:arlointelligence@gmail.com"
-                           class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-lg border border-white/15 text-[#F8FAFC] text-base font-medium hover:border-arlo-gold/60 hover:bg-white/[0.03] transition-colors">
+                           class="btn-outline inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-lg border border-white/15 text-[#F8FAFC] text-base font-medium">
                             <svg class="w-5 h-5 text-arlo-gold" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"></path>
                             </svg>
@@ -405,7 +485,7 @@
                         <a href="https://www.instagram.com/arlointelligence/?utm_source=ig_web_button_share_sheet"
                            target="_blank"
                            rel="noopener noreferrer"
-                           class="inline-flex items-center gap-2 text-xs sm:text-sm text-[#64748B] hover:text-arlo-gold transition-colors">
+                           class="interactive-link inline-flex items-center gap-2 text-xs sm:text-sm text-[#64748B]">
                             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
                                 <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"></path>
@@ -430,7 +510,9 @@
                 <span>arlointelligence.com.br</span>
             </p>
             <p>
-                <span>Araraquara, SP — Atendimento presencial e remoto</span>
+                <span>Castilho e região, SP</span>
+                <span class="mx-2 text-white/20">•</span>
+                <span>Atendimento presencial e remoto</span>
                 <span class="mx-2 text-white/20">•</span>
                 <span>© 2026</span>
             </p>
