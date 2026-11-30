@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <!-- Fundo escuro arredondado -->
+  <rect width="64" height="64" rx="12" fill="#060608"/>
+
+  <!-- Quadrado superior esquerdo (#E2B74B) passando sob o topo do quadrado inferior -->
+  <path d="M42 27.5V42H10V10H42V16.5" stroke="#E2B74B" stroke-width="4" stroke-linejoin="miter" stroke-linecap="butt"/>
+
+  <!-- Quadrado inferior direito (#C49328) passando sob a base do quadrado superior -->
+  <path d="M22 36.5V22H54V54H22V47.5" stroke="#C49328" stroke-width="4" stroke-linejoin="miter" stroke-linecap="butt"/>
+</svg>
